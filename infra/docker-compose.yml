@@ -1,0 +1,99 @@
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: pure-trade-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-puretrade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-puretrade_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-pure_trade}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../schemas/postgres/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-puretrade} -d ${POSTGRES_DB:-pure_trade}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - platform-vpc
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    container_name: pure-trade-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ../schemas/clickhouse/init:/docker-entrypoint-initdb.d:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - platform-vpc
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: pure-trade-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - platform-vpc
+
+  gateway:
+    build:
+      context: ../services/gateway
+      dockerfile: Dockerfile
+    container_name: pure-trade-gateway
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-puretrade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-puretrade_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-pure_trade}
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ""
+      CLICKHOUSE_DATABASE: platform_data
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,chrome-extension://*}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - platform-vpc
+
+volumes:
+  postgres_data:
+  clickhouse_data:
+  redis_data:
+
+networks:
+  platform-vpc:
+    driver: bridge
