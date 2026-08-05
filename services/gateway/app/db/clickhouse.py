@@ -29,7 +29,7 @@ class ClickHouseClient:
                 host=settings.clickhouse_host,
                 port=settings.clickhouse_port,
                 username=settings.clickhouse_user,
-                password=settings.clickhouse_password or None,
+                password=settings.clickhouse_password,
                 database=settings.clickhouse_database,
             )
         return self._client
@@ -63,6 +63,7 @@ class ClickHouseClient:
             """,
             parameters={"symbol": symbol.upper(), "exchange": exchange.upper()},
         ).named_results()
+        rows = list(rows)
 
         if not rows:
             return None
@@ -101,6 +102,7 @@ class ClickHouseClient:
             """,
             parameters={"exchange": exchange.upper(), "symbols": normalized},
         ).named_results()
+        rows = list(rows)
 
         quotes: list[QuoteResponse] = []
         for row in rows:
@@ -143,6 +145,7 @@ class ClickHouseClient:
                 "limit": limit,
             },
         ).named_results()
+        rows = list(rows)
 
         bars = [
             OHLCVBar(
@@ -176,6 +179,7 @@ class ClickHouseClient:
             """,
             parameters={"symbol": symbol.upper(), "exchange": exchange.upper()},
         ).named_results()
+        rows = list(rows)
 
         if not rows or rows[0]["tick_count"] == 0:
             return None

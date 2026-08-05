@@ -1,0 +1,151 @@
+{
+  "health": {
+    "ok": true,
+    "status": 200,
+    "ms": 34,
+    "data": {
+      "status": "ok",
+      "version": "0.1.0",
+      "dependencies": {
+        "postgres": "up",
+        "clickhouse": "down",
+        "redis": "up",
+        "anthropic": "local-mode"
+      }
+    }
+  },
+  "ready": {
+    "ok": true,
+    "status": 200,
+    "ms": 2,
+    "data": {
+      "status": "degraded",
+      "version": "0.1.0",
+      "dependencies": {
+        "postgres": "up",
+        "clickhouse": "down",
+        "redis": "up"
+      }
+    }
+  },
+  "symbols": {
+    "ok": true,
+    "status": 200,
+    "ms": 6,
+    "data": [
+      {
+        "id": "d4b67aaa-b607-4f04-ba28-1683f6576576",
+        "symbol": "AXISBANK",
+        "exchange_code": "NSE",
+        "company_name": "Axis Bank Ltd",
+        "sector": "Financial Services",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "74478c6a-b80e-4a77-baf1-9b9a05aa56d7",
+        "symbol": "BHARTIARTL",
+        "exchange_code": "NSE",
+        "company_name": "Bharti Airtel Ltd",
+        "sector": "Telecom",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "03896fb6-f317-4890-ab56-43301dc4628b",
+        "symbol": "HDFCBANK",
+        "exchange_code": "NSE",
+        "company_name": "HDFC Bank Ltd",
+        "sector": "Financial Services",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "990c4108-7f9e-4ef0-b89f-c63b02a1b8cf",
+        "symbol": "ICICIBANK",
+        "exchange_code": "NSE",
+        "company_name": "ICICI Bank Ltd",
+        "sector": "Financial Services",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "5315b4d8-d94c-4645-9cb8-b02ee1ba5121",
+        "symbol": "INFY",
+        "exchange_code": "NSE",
+        "company_name": "Infosys Ltd",
+        "sector": "IT",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "71475b1b-9a39-4f89-806f-be4901a8b904",
+        "symbol": "ITC",
+        "exchange_code": "NSE",
+        "company_name": "ITC Ltd",
+        "sector": "FMCG",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "3dab4128-086b-4a56-8786-1bb0f1199e20",
+        "symbol": "LT",
+        "exchange_code": "NSE",
+        "company_name": "Larsen & Toubro Ltd",
+        "sector": "Industrials",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "437b9034-04c3-4276-b0a4-2c9b4423aeac",
+        "symbol": "RELIANCE",
+        "exchange_code": "NSE",
+        "company_name": "Reliance Industries Ltd",
+        "sector": "Energy",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "d61b6811-e7b4-4e70-91f6-816298f2126d",
+        "symbol": "SBIN",
+        "exchange_code": "NSE",
+        "company_name": "State Bank of India",
+        "sector": "Financial Services",
+        "isin": null,
+        "is_active": true
+      },
+      {
+        "id": "dcb4373f-a7bf-4e66-a8cd-85fd4c5a2c0d",
+        "symbol": "TCS",
+        "exchange_code": "NSE",
+        "company_name": "Tata Consultancy Services Ltd",
+        "sector": "IT",
+        "isin": null,
+        "is_active": true
+      }
+    ]
+  },
+  "quotes": {
+    "ok": false,
+    "status": 500,
+    "error": "Internal Server Error"
+  },
+  "ohlcv": {
+    "ok": false,
+    "status": 500,
+    "error": "Internal Server Error"
+  },
+  "vwap": {
+    "ok": false,
+    "status": 500,
+    "error": "Internal Server Error"
+  },
+  "research": {
+    "ok": false,
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  "websocket": {
+    "ok": false,
+    "error": "no close frame received or sent"
+  }
+}
