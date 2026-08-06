@@ -21,6 +21,49 @@ body {
   padding: 24px;
 }
 
+.app-shell-wide {
+  max-width: 1680px;
+}
+
+.companion-shell {
+  padding: 12px 16px 16px;
+  max-width: 1760px;
+}
+
+.companion-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  justify-content: flex-end;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.view-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.view-tabs .tab {
+  border: 1px solid #243247;
+  background: #111822;
+  color: #c5d0de;
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.view-tabs .tab.active {
+  background: #143528;
+  border-color: #1f4d37;
+  color: #7dffb2;
+}
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -139,6 +182,233 @@ body {
 
 @media (max-width: 900px) {
   .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.companion-banner {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #3a2f14;
+  background: #1a160c;
+  color: #f0e2b8;
+  font-size: 0.9rem;
+}
+
+.companion-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.companion-toolbar label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #8ea0b8;
+}
+
+.companion-toolbar select,
+.companion-toolbar input,
+.prediction-table select {
+  border: 1px solid #243247;
+  background: #0d131c;
+  color: inherit;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 140px;
+}
+
+.manual-symbol input {
+  min-width: 180px;
+}
+
+.secondary-btn {
+  border: 1px solid #2a3b52;
+  background: #152033;
+  color: #d5deea;
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.muted {
+  color: #8ea0b8;
+  font-size: 0.85rem;
+}
+
+.error-banner {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #5c2b2b;
+  color: #ffb4b4;
+  background: #1a1010;
+}
+
+.ok-msg {
+  color: #7dffb2;
+  font-size: 0.85rem;
+}
+
+.companion-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  min-height: 640px;
+}
+
+.companion-pane {
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-embed-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+}
+
+.tv-embed-caption {
+  font-size: 0.78rem;
+  color: #8ea0b8;
+  margin-bottom: 8px;
+}
+
+.tv-embed-frame {
+  flex: 1;
+  min-height: 520px;
+  border: 1px solid #243247;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d131c;
+}
+
+.analysis-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.analysis-meta {
+  color: #8ea0b8;
+  font-size: 0.82rem;
+}
+
+.analysis-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.analysis-dl div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #111822;
+  border: 1px solid #243247;
+}
+
+.analysis-dl dt {
+  color: #8ea0b8;
+  font-size: 0.8rem;
+}
+
+.analysis-dl dd {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.analysis-dl .why-block {
+  white-space: pre-wrap;
+  font-size: 0.88rem;
+}
+
+.confirm-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.confirm-list .pass {
+  color: #7dffb2;
+}
+
+.confirm-list .fail {
+  color: #ffb4b4;
+}
+
+.disclaimer {
+  font-size: 0.78rem;
+  color: #c4a574;
+  line-height: 1.4;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.compare-grid article {
+  padding: 12px;
+  border-radius: 10px;
+  background: #111822;
+  border: 1px solid #243247;
+}
+
+.compare-grid h3 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #00e676;
+}
+
+.compare-grid p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.prediction-table-wrap {
+  overflow-x: auto;
+}
+
+.prediction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.prediction-table th,
+.prediction-table td {
+  border-bottom: 1px solid #243247;
+  padding: 8px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prediction-table th {
+  color: #8ea0b8;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .companion-split,
+  .compare-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -167,7 +167,8 @@ class ClickHouseClient:
         rows = self.client.query(
             """
             SELECT
-                sum(last_trade_price * last_trade_volume) / sum(last_trade_volume) AS vwap,
+                sum(last_trade_price * last_trade_volume)
+                    / nullIf(sum(last_trade_volume), 0) AS vwap,
                 sum(last_trade_volume) AS total_volume,
                 count() AS tick_count
             FROM nse_bse_ticks
@@ -181,7 +182,7 @@ class ClickHouseClient:
         ).named_results()
         rows = list(rows)
 
-        if not rows or rows[0]["tick_count"] == 0:
+        if not rows or rows[0]["tick_count"] == 0 or rows[0]["vwap"] is None:
             return None
 
         row = rows[0]
@@ -190,7 +191,7 @@ class ClickHouseClient:
             exchange=exchange.upper(),
             window="session",
             vwap=Decimal(str(row["vwap"])),
-            total_volume=int(row["total_volume"]),
+            total_volume=int(row["total_volume"] or 0),
             tick_count=int(row["tick_count"]),
         )
 

@@ -28,9 +28,17 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-sonnet-4-20250514"
 
+    # Gemini Research Agent (news / macro / announcements only — never technicals).
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash"
+    gemini_research_enabled: bool = True
+
     cors_origins: str = "http://localhost:5173"
 
     ws_poll_interval_seconds: float = 1.0
+
+    # Local-only TradingView Companion Test Mode (no execution / no prod ingest).
+    companion_test_mode: bool = True
 
     @property
     def postgres_dsn(self) -> str:
@@ -46,6 +54,10 @@ class Settings(BaseSettings):
     @property
     def anthropic_enabled(self) -> bool:
         return bool(self.anthropic_api_key.strip())
+
+    @property
+    def gemini_enabled(self) -> bool:
+        return bool(self.gemini_api_key.strip()) and self.gemini_research_enabled
 
 
 settings = Settings()

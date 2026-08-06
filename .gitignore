@@ -14,3 +14,6 @@ build/
 htmlcov/
 .DS_Store
 *.log
+
+# Local runtime data (ClickHouse, etc.)
+.local/

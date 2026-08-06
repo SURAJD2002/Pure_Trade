@@ -1,0 +1,3850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Pure Trade — Master Project Book v1.0</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --accent: #0b3d5c;
+  --bg: #ffffff;
+  --code-bg: #f1f5f9;
+}
+html { font-size: 10.5pt; }
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 12px 64px;
+}
+h1, h2, h3, h4 {
+  font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+  color: var(--accent);
+  page-break-after: avoid;
+  line-height: 1.25;
+}
+h1 { font-size: 1.85rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.35em; margin-top: 1.6em; }
+h2 { font-size: 1.45rem; margin-top: 1.8em; border-bottom: 1px solid var(--line); padding-bottom: 0.25em; }
+h3 { font-size: 1.15rem; margin-top: 1.35em; color: #123a52; }
+h4 { font-size: 1.02rem; margin-top: 1.1em; color: #1e4a63; }
+p { margin: 0.65em 0; }
+ul, ol { margin: 0.5em 0 0.8em 1.3em; }
+li { margin: 0.25em 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0 1.3em;
+  font-size: 0.92rem;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #e8eef3; color: var(--accent); font-weight: 600; }
+tr:nth-child(even) td { background: #f8fafc; }
+code {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  page-break-inside: avoid;
+}
+pre code { background: transparent; color: inherit; padding: 0; }
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1em 0;
+  padding: 0.2em 0 0.2em 1em;
+  color: var(--muted);
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  margin: 1em 0;
+  page-break-inside: avoid;
+}
+hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+.cover {
+  text-align: left;
+  padding: 48px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 32px;
+}
+.cover .eyebrow { color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+.cover h1 { border: none; font-size: 2.4rem; margin: 0.3em 0 0.2em; }
+.cover .meta { color: var(--muted); font-size: 0.95rem; }
+.status-impl { color: #166534; font-weight: 600; }
+.status-road { color: #9a3412; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Official Documentation</div>
+  <h1>Pure Trade<br/>Master Project Book</h1>
+  <p class="meta"><strong>Version</strong> 1.0 &nbsp;·&nbsp; <strong>Date</strong> 2026-08-05<br/>
+  AI-Powered Financial Intelligence Platform &nbsp;·&nbsp; Classification: Internal Engineering &amp; Product Handbook</p>
+</div>
+
+<!-- PURE TRADE MASTER BOOK v1.0 — assembled by scripts/build_master_book.py -->
+
+<!-- PART: 00 -->
+
+<h1 id="pure-trade-master-project-book">Pure Trade — Master Project Book</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document title</td>
+<td>Pure Trade Master Project Book</td>
+</tr>
+<tr>
+<td>Version</td>
+<td><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Official internal handbook</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-08-05</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>Pure Trade — AI-Powered Financial Intelligence Platform</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>https://github.com/SURAJD2002/Pure_Trade</code></td>
+</tr>
+<tr>
+<td>Gateway version</td>
+<td><code>0.1.0</code></td>
+</tr>
+<tr>
+<td>Audience</td>
+<td>Engineers, product managers, designers, investors, future team members</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Internal — engineering &amp; product source of truth</td>
+</tr>
+</tbody>
+</table>
+<h2 id="document-control">Document control</h2>
+<p>This book is the <strong>single source of truth</strong> for Pure Trade. It explains what the product is, how the system works, what is implemented today, and what is planned.</p>
+<p>If this book and the source code disagree about <em>current</em> behavior, treat <strong>running code + verification reports</strong> as runtime truth, then update this book. If they disagree about <em>intent</em>, treat this book as product intent and open a design discussion.</p>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This Master Book</td>
+<td>Product + engineering handbook</td>
+</tr>
+<tr>
+<td><code>PROJECT_AUDIT.md</code></td>
+<td>Phase-0 audit snapshot (may be partially stale)</td>
+</tr>
+<tr>
+<td><code>FULL_STACK_VERIFICATION.md</code></td>
+<td>Latest full-stack GREEN verification</td>
+</tr>
+<tr>
+<td><code>docs/architecture.md</code></td>
+<td>Concise architecture summary</td>
+</tr>
+<tr>
+<td><code>docs/api/README.md</code></td>
+<td>API quick reference</td>
+</tr>
+<tr>
+<td><code>docs/schema/README.md</code></td>
+<td>Schema quick reference</td>
+</tr>
+<tr>
+<td><code>docs/phases/*</code></td>
+<td>Phase exit packages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-read-this-book">How to read this book</h2>
+<table>
+<thead>
+<tr>
+<th>Reader</th>
+<th>Start here</th>
+<th>Then read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New engineer</td>
+<td>§2 Product Definition, §5 Architecture, §6 Database, §7 API, §15 Engineering Rules</td>
+<td>§14 Status</td>
+</tr>
+<tr>
+<td>Product manager</td>
+<td>§1 Vision, §2 Definition, §3 Business Logic, §11 Business Model, §13 Roadmap</td>
+<td>§14 Status</td>
+</tr>
+<tr>
+<td>Designer</td>
+<td>§2 Definition, §3 Workflows, §10 Extension, dashboard screenshots in §17</td>
+<td>§9 Intelligence Engine</td>
+</tr>
+<tr>
+<td>Investor / partner</td>
+<td>§1 Vision, §2 Definition, §11 Business Model, §13–16 Roadmap &amp; Future</td>
+<td>§14 Status (honest limitations)</td>
+</tr>
+<tr>
+<td>Future AI/infra engineer</td>
+<td>§5 Architecture, §8 AI, §9 Intelligence Engine, §12 Stack</td>
+<td>§13 Roadmap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="status-legend-used-throughout">Status legend used throughout</h2>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Implemented</strong></td>
+<td>Present in code and verified (or unit-tested offline)</td>
+</tr>
+<tr>
+<td><strong>Schema-only</strong></td>
+<td>Database tables exist; product APIs/UI not built</td>
+</tr>
+<tr>
+<td><strong>Roadmap</strong></td>
+<td>Designed intent; not implemented</td>
+</tr>
+<tr>
+<td><strong>Blocked / limitation</strong></td>
+<td>Known constraint on the current host or product</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product-identity-one-sentence">Product identity (one sentence)</h2>
+<p>Pure Trade is an <strong>AI-powered Financial Intelligence Operating System</strong> for Indian markets (NSE/BSE). It is <strong>not</strong> a trading bot, broker, signal service, or price-prediction app.</p>
+<h2 id="companion-screenshots">Companion screenshots</h2>
+<p><img alt="Pure Trade dashboard — GREEN verification" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/green-dashboard.png" /></p>
+<p><img alt="Pure Trade Gateway Swagger — GREEN verification" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/green-docs.png" /></p>
+<hr />
+<!-- PART: 01 -->
+
+<h1 id="table-of-contents">Table of Contents</h1>
+<ol>
+<li><a href="#section-1--founder-vision">Founder Vision</a></li>
+<li><a href="#section-2--product-definition">Product Definition</a></li>
+<li><a href="#section-3--business-logic">Business Logic</a></li>
+<li><a href="#section-4--how-the-system-works">How the System Works</a></li>
+<li><a href="#section-5--system-architecture">System Architecture</a></li>
+<li><a href="#section-6--database-design">Database Design</a></li>
+<li><a href="#section-7--api-architecture">API Architecture</a></li>
+<li><a href="#section-8--ai-architecture">AI Architecture</a></li>
+<li><a href="#section-9--financial-intelligence-engine">Financial Intelligence Engine</a></li>
+<li><a href="#section-10--chrome-extension">Chrome Extension</a></li>
+<li><a href="#section-11--business-model">Business Model</a></li>
+<li><a href="#section-12--technology-stack">Technology Stack</a></li>
+<li><a href="#section-13--development-roadmap">Development Roadmap</a></li>
+<li><a href="#section-14--current-project-status">Current Project Status</a></li>
+<li><a href="#section-15--engineering-rules">Engineering Rules</a></li>
+<li><a href="#section-16--future-vision">Future Vision</a></li>
+<li><a href="#section-17--appendix">Appendix</a></li>
+</ol>
+<h3 id="appendix-contents">Appendix contents</h3>
+<ul>
+<li>A. Repository &amp; folder structure  </li>
+<li>B. Glossary  </li>
+<li>C. Architecture decision records (ADRs)  </li>
+<li>D. Screenshots &amp; verification evidence  </li>
+<li>E. Environment &amp; ports  </li>
+<li>F. Seeded universe  </li>
+<li>G. References  </li>
+</ul>
+<hr />
+<h1 id="section-map-quick-orientation">Section map (quick orientation)</h1>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Why does Pure Trade exist?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What is it — and what is it not?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>How do users get value day to day?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>What is the end-to-end data path?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How are components wired?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Where does data live?</td>
+</tr>
+<tr>
+<td>7</td>
+<td>How do clients talk to the platform?</td>
+</tr>
+<tr>
+<td>8</td>
+<td>How does AI research work?</td>
+</tr>
+<tr>
+<td>9</td>
+<td>What market intelligence capabilities exist / are planned?</td>
+</tr>
+<tr>
+<td>10</td>
+<td>How does the browser HUD work?</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Who pays, and how might revenue work?</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Why these technologies?</td>
+</tr>
+<tr>
+<td>13</td>
+<td>What is the phase plan?</td>
+</tr>
+<tr>
+<td>14</td>
+<td>What is true <em>today</em>?</td>
+</tr>
+<tr>
+<td>15</td>
+<td>How must the team build?</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Where could this go in 3–5 years?</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Reference material</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<!-- PART: 02 -->
+
+<h1 id="section-1-founder-vision">Section 1 — Founder Vision</h1>
+<h2 id="11-why-pure-trade-exists">1.1 Why Pure Trade exists</h2>
+<p>Indian equity markets produce an enormous stream of information every session: trades, quotes, option chains, filings, news, macro prints, broker research, and social commentary. Professional investors and serious retail analysts do not lack <em>data</em>. They lack a coherent <strong>intelligence layer</strong> that:</p>
+<ol>
+<li>Stores market facts in systems designed for volume and query speed.  </li>
+<li>Keeps symbol and portfolio <em>truth</em> in a relational ledger.  </li>
+<li>Lets humans ask research questions in natural language.  </li>
+<li>Forces answers to be grounded in tools and evidence, not vibes.  </li>
+<li>Surfaces key metrics where the user already works (browser, desktop dashboard, later mobile).</li>
+</ol>
+<p>Pure Trade exists to build that intelligence layer — a <strong>Financial Intelligence Operating System (FIOS)</strong> for NSE/BSE.</p>
+<h2 id="12-the-problem">1.2 The problem</h2>
+<h3 id="fragmentation">Fragmentation</h3>
+<p>A typical research day for an Indian market participant looks like this:</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Common tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charts</td>
+<td>TradingView or broker terminal</td>
+</tr>
+<tr>
+<td>Quotes / depth</td>
+<td>Broker app or exchange site</td>
+</tr>
+<tr>
+<td>Filings</td>
+<td>Exchange / MCA portals</td>
+</tr>
+<tr>
+<td>News</td>
+<td>Multiple apps</td>
+</tr>
+<tr>
+<td>Spreadsheet models</td>
+<td>Excel / Google Sheets</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Notion / local files</td>
+</tr>
+<tr>
+<td>“Ask a question”</td>
+<td>ChatGPT with pasted screenshots</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing owns the <strong>closed loop</strong> from market fact → analytical feature → research answer → portfolio context → persistent evidence.</p>
+<h3 id="trust-failure-of-generic-ai">Trust failure of generic AI</h3>
+<p>Generic chat models can discuss stocks, but they:</p>
+<ul>
+<li>Invent prices when disconnected from live tools.  </li>
+<li>Mix US and Indian tickers.  </li>
+<li>Cannot prove which tick or filing they used.  </li>
+<li>Are not wired to the user’s portfolio ledger.</li>
+</ul>
+<p>For financial work, an answer without <strong>traceable market evidence</strong> is a liability.</p>
+<h3 id="wrong-product-category">Wrong product category</h3>
+<p>Many “AI trading” products optimize for:</p>
+<ul>
+<li>Auto order placement  </li>
+<li>Buy/sell signals  </li>
+<li>Price prediction scorecards  </li>
+</ul>
+<p>Those products compete on execution and tips. Pure Trade competes on <strong>understanding</strong> — market structure, relative value, risk, and company context — so humans make better decisions <em>with their own broker</em>.</p>
+<h2 id="13-why-existing-platforms-are-insufficient">1.3 Why existing platforms are insufficient</h2>
+<table>
+<thead>
+<tr>
+<th>Platform type</th>
+<th>What it does well</th>
+<th>Why it is not enough</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker apps</td>
+<td>Orders, holdings, basic charts</td>
+<td>Research is shallow; AI (if any) is marketing; no institutional data plane</td>
+</tr>
+<tr>
+<td>Charting platforms</td>
+<td>Technical visualization</td>
+<td>Weak portfolio/risk OS; limited grounded research agent</td>
+</tr>
+<tr>
+<td>Data terminals (Bloomberg-class)</td>
+<td>Depth of data</td>
+<td>Cost and complexity; not AI-native; not built for Indian indie teams first</td>
+</tr>
+<tr>
+<td>Generic LLM chat</td>
+<td>Language</td>
+<td>No market database, no evidence contract, no portfolio truth</td>
+</tr>
+<tr>
+<td>Signal Telegram channels</td>
+<td>Speed of tips</td>
+<td>No audit trail; conflicts with FIOS mission</td>
+</tr>
+</tbody>
+</table>
+<p>Pure Trade’s thesis: <strong>own the intelligence plane</strong>, integrate with where users already look at markets, and keep execution out of scope.</p>
+<h2 id="14-mission">1.4 Mission</h2>
+<p>Build an institutional-grade <strong>Financial Intelligence Operating System</strong> for NSE/BSE that turns market data, portfolio state, and research artifacts into <strong>explainable, tool-backed intelligence</strong>.</p>
+<h2 id="15-vision">1.5 Vision</h2>
+<p>Every serious Indian market participant — desk analyst, prop researcher, advanced retail — should be able to open Pure Trade and:</p>
+<ul>
+<li>See trustworthy quotes and derived analytics (VWAP, OHLCV, later OI/Greeks).  </li>
+<li>Ask research questions that call real market tools.  </li>
+<li>Keep sessions and evidence.  </li>
+<li>Overlay intelligence on TradingView / exchange pages.  </li>
+<li>Later: manage portfolio intelligence, risk, company filings RAG, and macro context — on web and mobile.</li>
+</ul>
+<h2 id="16-long-term-goal">1.6 Long-term goal</h2>
+<p>Become the default <strong>intelligence OS</strong> sitting above brokers and charting tools for Indian markets — comparable in seriousness to a terminal workflow, but AI-native, evidence-first, and accessible to modern product teams.</p>
+<p>Success is <strong>not</strong> measured by trade PnL of the platform. Success is measured by:</p>
+<ul>
+<li>Correctness and freshness of market intelligence  </li>
+<li>Citation quality of research answers  </li>
+<li>Time saved in research workflows  </li>
+<li>Depth of portfolio and risk understanding  </li>
+<li>Trust of professional users</li>
+</ul>
+<hr />
+<h1 id="section-2-product-definition">Section 2 — Product Definition</h1>
+<h2 id="21-exact-definition">2.1 Exact definition</h2>
+<p><strong>Pure Trade</strong> is an AI-powered <strong>Financial Intelligence Platform</strong> for Indian cash equities (NSE/BSE first). It combines:</p>
+<ol>
+<li>A <strong>market data analytics plane</strong> (ticks → OHLCV → VWAP and later derivatives analytics).  </li>
+<li>A <strong>metadata &amp; ledger plane</strong> (symbols, users, portfolios, research history).  </li>
+<li>An <strong>AI research agent</strong> that must call platform tools for facts.  </li>
+<li>A <strong>React dashboard</strong> for watchlist + research.  </li>
+<li>A <strong>Chrome MV3 HUD</strong> for in-page metrics on TradingView / NSE / BSE.  </li>
+<li>(<strong>Roadmap</strong>) Flutter mobile, MCP tool servers, RAG knowledge layer, risk/company/macro modules.</li>
+</ol>
+<p>Gateway version at documentation time: <strong>0.1.0</strong>.</p>
+<h2 id="22-what-pure-trade-is-not">2.2 What Pure Trade is NOT</h2>
+<table>
+<thead>
+<tr>
+<th>Not this</th>
+<th>Why excluded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trading bot</strong></td>
+<td>No automated order placement; no strategy runner that shoots orders</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>No custody, KYC brokerage, or exchange membership product</td>
+</tr>
+<tr>
+<td><strong>Signal provider</strong></td>
+<td>No “BUY RELIANCE at 10:15” product surface as the core value</td>
+</tr>
+<tr>
+<td><strong>Prediction app</strong></td>
+<td>No “price will be X tomorrow” as a primary feature</td>
+</tr>
+</tbody>
+</table>
+<p>If a feature proposal requires Pure Trade to become the execution venue or tip sheet, it fails the product identity test.</p>
+<h2 id="23-what-pure-trade-is">2.3 What Pure Trade IS</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Meaning today / soon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Financial Intelligence Platform</strong></td>
+<td>Structured market facts + derived analytics + human UI</td>
+</tr>
+<tr>
+<td><strong>AI Research Platform</strong></td>
+<td>Natural-language research with tool use and session memory</td>
+</tr>
+<tr>
+<td><strong>Market Intelligence System</strong></td>
+<td>Quotes, OHLCV, VWAP (options/OI/Greeks on roadmap)</td>
+</tr>
+<tr>
+<td><strong>Portfolio Intelligence</strong></td>
+<td>Schema ready; APIs/UI in Phase 3 roadmap</td>
+</tr>
+<tr>
+<td><strong>Risk Intelligence</strong></td>
+<td>Phase 5 roadmap</td>
+</tr>
+<tr>
+<td><strong>Company / Macro Intelligence</strong></td>
+<td>Phase 5–6 roadmap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="24-primary-user-outcomes">2.4 Primary user outcomes</h2>
+<ol>
+<li>“What is trading <em>now</em>, with session VWAP context?”  </li>
+<li>“Compare these names on session VWAP / recent bars.”  </li>
+<li>“Keep a research thread with sources.”  </li>
+<li>“See LTP/VWAP while I am on TradingView.”  </li>
+<li>Later: “Explain my portfolio risk and company filings with citations.”</li>
+</ol>
+<h2 id="25-product-surfaces">2.5 Product surfaces</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Status</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React dashboard (<code>dashboard/</code>)</td>
+<td><strong>Implemented</strong></td>
+<td>Watchlist, live stream pill, research panel</td>
+</tr>
+<tr>
+<td>FastAPI gateway (<code>services/gateway/</code>)</td>
+<td><strong>Implemented</strong></td>
+<td>REST, WebSocket, research</td>
+</tr>
+<tr>
+<td>Chrome HUD (<code>extension/chrome-hud/</code>)</td>
+<td><strong>Implemented</strong></td>
+<td>Overlay metrics on allowed sites</td>
+</tr>
+<tr>
+<td>Flutter app</td>
+<td><strong>Roadmap</strong></td>
+<td>Mobile intelligence client</td>
+</tr>
+<tr>
+<td>Public developer API (paid)</td>
+<td><strong>Roadmap</strong></td>
+<td>Monetized market/research API</td>
+</tr>
+</tbody>
+</table>
+<h2 id="26-non-goals-current-phases">2.6 Non-goals (current phases)</h2>
+<ul>
+<li>Order routing / OMS  </li>
+<li>Copy trading  </li>
+<li>Social feed of tips  </li>
+<li>Guaranteeing investment returns  </li>
+<li>Replacing a full Bloomberg terminal on day one  </li>
+</ul>
+<h2 id="27-example-correct-vs-incorrect-feature-framing">2.7 Example: correct vs incorrect feature framing</h2>
+<table>
+<thead>
+<tr>
+<th>Proposal</th>
+<th>Verdict</th>
+<th>Rewrite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Auto-buy when VWAP crosses LTP”</td>
+<td>Reject (trading bot)</td>
+<td>“Alert when LTP crosses session VWAP; user decides” (<strong>Roadmap</strong> alerts)</td>
+</tr>
+<tr>
+<td>“Daily 5 stock tips from AI”</td>
+<td>Reject (signal product)</td>
+<td>“Daily research brief with tool-cited facts”</td>
+</tr>
+<tr>
+<td>“Predict next day’s close”</td>
+<td>Reject (prediction app)</td>
+<td>“Scenario analysis using historical OHLCV distributions” (<strong>Roadmap</strong>)</td>
+</tr>
+<tr>
+<td>“Connect Zerodha to place orders”</td>
+<td>Reject as core</td>
+<td>Optional <em>read-only</em> holdings import later for portfolio intel (<strong>Roadmap</strong>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<!-- PART: 03 -->
+
+<h1 id="section-3-business-logic">Section 3 — Business Logic</h1>
+<h2 id="31-first-principles">3.1 First principles</h2>
+<p>Pure Trade’s business logic follows five principles:</p>
+<ol>
+<li><strong>Facts before language.</strong> Market numbers come from databases/tools, not from model memory.  </li>
+<li><strong>Separation of planes.</strong> Metadata (Postgres) ≠ high-volume ticks (ClickHouse) ≠ cache (Redis).  </li>
+<li><strong>Human remains the decision-maker.</strong> The product informs; it does not execute.  </li>
+<li><strong>Evidence is a first-class object.</strong> Research answers should list tools/sources used.  </li>
+<li><strong>Ship intelligence modules behind phase gates.</strong> Finish one phase (code + tests + docs + approval) before the next.</li>
+</ol>
+<h2 id="32-customer-journey-current-mvp-near-term">3.2 Customer journey (current MVP → near-term)</h2>
+<pre><code>Discover Pure Trade
+        │
+        ▼
+Local / team deploy (Compose or native Homebrew stack)
+        │
+        ▼
+Open Dashboard (http://127.0.0.1:5173)
+        │
+        ├─► See NSE watchlist quotes + VWAP
+        ├─► Watch WebSocket stream status
+        └─► Ask research question → get tool-backed answer
+        │
+        ▼
+(Optional) Load Chrome HUD unpacked
+        │
+        ▼
+Browse TradingView / NSE / BSE with LTP/VWAP overlay
+        │
+        ▼
+(Roadmap) Sign in → portfolios → risk → filings RAG → mobile
+</code></pre>
+<p>Today there is <strong>no public signup funnel</strong>. The journey is a <strong>developer / early team</strong> journey with a working intelligence loop.</p>
+<h2 id="33-user-personas">3.3 User personas</h2>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Goal</th>
+<th>Primary surfaces</th>
+<th>Status of support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1 Desk analyst</strong></td>
+<td>Fast quote/VWAP context + research notes</td>
+<td>Dashboard, research API</td>
+<td>Partial — market + research</td>
+</tr>
+<tr>
+<td><strong>P2 Chart-first trader (self-directed)</strong></td>
+<td>Metrics without leaving TradingView</td>
+<td>Chrome HUD</td>
+<td>Implemented overlay</td>
+</tr>
+<tr>
+<td><strong>P3 Portfolio manager</strong></td>
+<td>Holdings, PnL, risk</td>
+<td>Portfolio APIs/UI</td>
+<td><strong>Schema-only</strong></td>
+</tr>
+<tr>
+<td><strong>P4 Quant / engineer</strong></td>
+<td>APIs, WebSocket, reproducible seed</td>
+<td>Gateway, schemas, seed script</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td><strong>P5 Compliance-minded lead</strong></td>
+<td>Auditability of AI answers</td>
+<td>Research sessions/messages</td>
+<td>Session persistence implemented; full audit UI roadmap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-use-cases-with-reality-tags">3.4 Use cases (with reality tags)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Use case</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC-01</td>
+<td>List active NSE symbols</td>
+<td><strong>Implemented</strong></td>
+</tr>
+<tr>
+<td>UC-02</td>
+<td>Fetch latest quote + session VWAP</td>
+<td><strong>Implemented</strong></td>
+</tr>
+<tr>
+<td>UC-03</td>
+<td>Fetch multi-symbol quotes</td>
+<td><strong>Implemented</strong></td>
+</tr>
+<tr>
+<td>UC-04</td>
+<td>Fetch 1-minute OHLCV bars</td>
+<td><strong>Implemented</strong> (API; no chart UI yet)</td>
+</tr>
+<tr>
+<td>UC-05</td>
+<td>Stream quote updates to dashboard</td>
+<td><strong>Implemented</strong> (1s poll WS)</td>
+</tr>
+<tr>
+<td>UC-06</td>
+<td>Ask NL research question (local tools)</td>
+<td><strong>Implemented</strong></td>
+</tr>
+<tr>
+<td>UC-07</td>
+<td>Ask NL research with Claude tool loop</td>
+<td><strong>Implemented</strong> if <code>ANTHROPIC_API_KEY</code> set</td>
+</tr>
+<tr>
+<td>UC-08</td>
+<td>Persist research thread</td>
+<td><strong>Implemented</strong></td>
+</tr>
+<tr>
+<td>UC-09</td>
+<td>HUD overlay on TradingView</td>
+<td><strong>Implemented</strong> (manual load)</td>
+</tr>
+<tr>
+<td>UC-10</td>
+<td>Live exchange ingest</td>
+<td><strong>Not implemented</strong> — synthetic seed only</td>
+</tr>
+<tr>
+<td>UC-11</td>
+<td>Portfolio CRUD / PnL</td>
+<td><strong>Schema-only</strong> / Phase 3</td>
+</tr>
+<tr>
+<td>UC-12</td>
+<td>Option chain / OI / Greeks</td>
+<td><strong>Roadmap</strong></td>
+</tr>
+<tr>
+<td>UC-13</td>
+<td>Alerts</td>
+<td><strong>Roadmap</strong></td>
+</tr>
+<tr>
+<td>UC-14</td>
+<td>Filings RAG</td>
+<td><strong>Roadmap</strong> Phase 4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="35-daily-workflow-analyst-target-experience">3.5 Daily workflow (analyst — target experience)</h2>
+<p><strong>Morning (pre-open / early session)</strong></p>
+<ol>
+<li>Open Pure Trade dashboard.  </li>
+<li>Confirm <code>/health/ready</code> dependencies are up (ops) or stream pill shows Live.  </li>
+<li>Scan watchlist LTP vs VWAP for focus names.  </li>
+<li>Ask research: “Compare session VWAP for RELIANCE, TCS, INFY.”  </li>
+<li>Open TradingView with HUD for the name under study.</li>
+</ol>
+<p><strong>During session</strong></p>
+<ol>
+<li>Keep WS stream connected for quote refresh.  </li>
+<li>Use research agent for ad-hoc comparisons.  </li>
+<li>(<strong>Roadmap</strong>) Alert when LTP crosses VWAP or volume spike.  </li>
+</ol>
+<p><strong>End of day</strong></p>
+<ol>
+<li>Pull OHLCV via API for notebook/model.  </li>
+<li>Review research session history in Postgres (<strong>API list UI roadmap</strong>).  </li>
+<li>(<strong>Roadmap</strong>) Mark portfolio notes / risk flags.</li>
+</ol>
+<h3 id="concrete-example-works-today-with-seed-data">Concrete example (works today with seed data)</h3>
+<ol>
+<li><code>GET /api/v1/quotes?symbols=RELIANCE,TCS,INFY</code> → LTP + VWAP.  </li>
+<li>Dashboard cards show the same.  </li>
+<li><code>POST /api/v1/research/query</code> with body<br />
+<code>{"query":"Compare session VWAP for RELIANCE and TCS"}</code><br />
+   → local or Claude mode answer with <code>sources</code> listing tools.  </li>
+<li>Chrome HUD on a TradingView RELIANCE chart shows LTP/VWAP/bid/ask.</li>
+</ol>
+<h2 id="36-research-workflow">3.6 Research workflow</h2>
+<pre><code>User question
+    │
+    ▼
+POST /api/v1/research/query
+    │
+    ├─ ensure research_sessions row
+    │
+    ├─ if ANTHROPIC_API_KEY set
+    │     └─ Claude tool-use loop (max 6 rounds)
+    │           tools: get_symbol_info | get_latest_quote |
+    │                  get_ohlcv_bars | compare_session_vwap
+    │
+    └─ else local-deterministic mode
+          extract tickers ∩ Postgres symbols
+          if query has vwap/compare → compare_session_vwap
+          else → get_latest_quote + get_symbol_info
+    │
+    ▼
+Persist user + assistant messages (+ metadata.sources)
+    │
+    ▼
+Return { session_id, answer, sources, model, mode }
+</code></pre>
+<p><strong>Example request</strong></p>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;What is the session VWAP for RELIANCE and how does it compare to TCS?&quot;,
+  &quot;session_id&quot;: null
+}
+</code></pre>
+<p><strong>Example response shape</strong></p>
+<pre><code class="language-json">{
+  &quot;session_id&quot;: &quot;uuid&quot;,
+  &quot;answer&quot;: &quot;…tool-backed narrative…&quot;,
+  &quot;sources&quot;: [
+    {&quot;tool&quot;: &quot;compare_session_vwap&quot;, &quot;symbol&quot;: &quot;RELIANCE&quot;},
+    {&quot;tool&quot;: &quot;compare_session_vwap&quot;, &quot;symbol&quot;: &quot;TCS&quot;}
+  ],
+  &quot;model&quot;: &quot;local-deterministic&quot;,
+  &quot;mode&quot;: &quot;local&quot;
+}
+</code></pre>
+<h2 id="37-portfolio-workflow">3.7 Portfolio workflow</h2>
+<p><strong>Status:</strong> Schema exists (<code>users</code>, <code>portfolios</code>, <code>positions</code>). <strong>No REST APIs or UI yet</strong> (Phase 3).</p>
+<h3 id="target-workflow-roadmap">Target workflow (Roadmap)</h3>
+<ol>
+<li>Authenticate user.  </li>
+<li>Create portfolio <code>Core Equity INR</code>.  </li>
+<li>Add position: <code>RELIANCE</code>, qty <code>10</code>, avg_cost <code>2400</code>.  </li>
+<li>System joins positions → symbols → latest quotes (ClickHouse) → market value &amp; unrealized PnL.  </li>
+<li>Research agent gains portfolio tools: <code>get_portfolio_snapshot</code>, <code>explain_concentration</code>.  </li>
+<li>Dashboard portfolio page shows weights, contributors to risk (<strong>Phase 5</strong> for risk).</li>
+</ol>
+<h3 id="example-ledger-rows-illustrative">Example ledger rows (illustrative)</h3>
+<table>
+<thead>
+<tr>
+<th>portfolio</th>
+<th>symbol</th>
+<th>qty</th>
+<th>avg_cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Equity</td>
+<td>RELIANCE</td>
+<td>10</td>
+<td>2400.00</td>
+</tr>
+<tr>
+<td>Core Equity</td>
+<td>TCS</td>
+<td>5</td>
+<td>3900.00</td>
+</tr>
+</tbody>
+</table>
+<h2 id="38-option-chain-workflow">3.8 Option chain workflow</h2>
+<p><strong>Status:</strong> <strong>Roadmap</strong> — not in schemas or APIs today.</p>
+<h3 id="target-workflow">Target workflow</h3>
+<ol>
+<li>Ingest option chain snapshots (strike, expiry, OI, IV, greeks).  </li>
+<li>Store in analytics DB (likely ClickHouse time series).  </li>
+<li>API: <code>GET /api/v1/options/{symbol}/chain?expiry=…</code>  </li>
+<li>UI: chain table + OI change.  </li>
+<li>Research tools: <code>get_option_chain</code>, <code>explain_oi_shift</code>.  </li>
+<li>Risk: scenario shock on greeks for portfolio options (<strong>later</strong>).</li>
+</ol>
+<p>Pure Trade will treat options as <strong>intelligence about positioning and risk</strong>, not as a tips engine for “buy this CE”.</p>
+<h2 id="39-company-analysis-workflow">3.9 Company analysis workflow</h2>
+<p><strong>Status:</strong> <strong>Roadmap</strong> (Phase 5) + RAG (Phase 4).</p>
+<h3 id="target-workflow_1">Target workflow</h3>
+<ol>
+<li>User asks: “What changed in RELIANCE’s last earnings commentary?”  </li>
+<li>RAG retrieves filing chunks with citations.  </li>
+<li>Agent combines filings + latest quote/VWAP tools.  </li>
+<li>Answer returns evidence list: filing ID, page/chunk, market stats used.  </li>
+<li>Company page shows fundamentals snapshot + research history.</li>
+</ol>
+<h2 id="310-alert-workflow">3.10 Alert workflow</h2>
+<p><strong>Status:</strong> <strong>Roadmap</strong>.</p>
+<h3 id="target-workflow_2">Target workflow</h3>
+<ol>
+<li>User creates rule: <code>LTP crosses above session VWAP</code> for <code>INFY</code>.  </li>
+<li>Stream/worker evaluates rules on quote updates.  </li>
+<li>Delivery: in-app, webhook, later push (Flutter).  </li>
+<li>Alert payload always includes the <strong>triggering fact snapshot</strong> (price, VWAP, timestamp).</li>
+</ol>
+<p>Alerts are informational. They must not place orders.</p>
+<h2 id="311-chrome-extension-workflow">3.11 Chrome Extension workflow</h2>
+<p><strong>Status:</strong> <strong>Implemented</strong> (manual Chrome load unpacked).</p>
+<pre><code>Popup: set apiBase + symbols → chrome.storage.sync
+        │
+        ▼
+Background service worker
+  poll GET {apiBase}/api/v1/quotes?symbols=… every 1.5s
+        │
+        ▼
+Broadcast QUANT_METRICS_UPDATE
+  ├─ port UI_CONTEXT_BRIDGE → content scripts
+  └─ chrome.tabs.sendMessage → matching tabs
+        │
+        ▼
+Content script
+  detect symbol from page title/URL/body
+  render overlay: LTP, VWAP, bid, ask
+  optional SET_SYMBOLS back to background
+</code></pre>
+<p><strong>Example:</strong> User opens TradingView chart for TCS → HUD shows Pure Trade LTP/VWAP from gateway, not from TradingView’s internal feed.</p>
+<h2 id="312-ai-workflow-product-view">3.12 AI workflow (product view)</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local</code></td>
+<td>No Anthropic key</td>
+<td>Deterministic tool selection via heuristics</td>
+</tr>
+<tr>
+<td><code>anthropic</code></td>
+<td>Key configured</td>
+<td>Claude tool-use loop with same tools</td>
+</tr>
+</tbody>
+</table>
+<p>System prompt contract (implemented intent): act as factual NSE/BSE analyst; cite prices/VWAP; admit missing data.</p>
+<p><strong>Future agents (Roadmap):</strong> Market Agent, Company Agent, Portfolio Agent, Risk Agent — see §8.</p>
+<h2 id="313-module-catalog-with-examples">3.13 Module catalog with examples</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Example user intent</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbols</td>
+<td>“List NSE names”</td>
+<td>API + seed</td>
+</tr>
+<tr>
+<td>Quotes</td>
+<td>“RELIANCE LTP?”</td>
+<td>API + WS + UI</td>
+</tr>
+<tr>
+<td>VWAP</td>
+<td>“Session VWAP vs LTP”</td>
+<td>API + research tool</td>
+</tr>
+<tr>
+<td>OHLCV</td>
+<td>“Last 100 one-minute bars”</td>
+<td>API only</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>“Compare VWAP RELIANCE vs TCS”</td>
+<td>API + UI</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>“Show VWAP on TradingView”</td>
+<td>Extension</td>
+</tr>
+<tr>
+<td>Portfolio</td>
+<td>“My weight in banks”</td>
+<td>Schema-only</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>“What if NIFTY −2%?”</td>
+<td>Roadmap</td>
+</tr>
+<tr>
+<td>Options</td>
+<td>“Where did OI build?”</td>
+<td>Roadmap</td>
+</tr>
+<tr>
+<td>Macro</td>
+<td>“How did CPI print affect…”</td>
+<td>Roadmap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="314-business-logic-invariants-must-never-break">3.14 Business logic invariants (must never break)</h2>
+<ol>
+<li>Research answers that state a price must have called a market tool (or clearly say data missing).  </li>
+<li>Synthetic seed data must never be labeled as live exchange data in UI copy.  </li>
+<li>Extension may only talk to configured API base and allowed hosts.  </li>
+<li>No feature ships without tests + docs for that feature’s surface (§15).  </li>
+<li>Phase 2+ does not start without explicit founder approval.</li>
+</ol>
+<hr />
+<!-- PART: 04 -->
+
+<h1 id="section-4-how-the-system-works">Section 4 — How the System Works</h1>
+<h2 id="41-end-to-end-pipeline-target-vs-today">4.1 End-to-end pipeline (target vs today)</h2>
+<pre><code>NSE / BSE / Broker feeds          ←── Roadmap (live ingest)
+        │
+        ▼
+ Market Data Ingest Service       ←── Not built (seed_dev_data.py today)
+        │
+        ▼
+ ClickHouse ticks                 ←── Implemented (seeded)
+        │
+        ├─► Materialized view → ohlcv_1m_bars (+ VWAP fields)
+        │
+        ▼
+ Analytics features (VWAP, …)     ←── Partial (session VWAP, OHLCV)
+        │
+        ▼
+ FastAPI Gateway                  ←── Implemented
+        │
+        ├─► AI Research Agent     ←── Implemented (local / Claude)
+        ├─► Redis                 ←── Health foundation (cache Roadmap)
+        └─► PostgreSQL metadata   ←── Implemented
+        │
+        ├─► React Web Dashboard   ←── Implemented
+        ├─► Chrome Extension      ←── Implemented
+        └─► Flutter Mobile        ←── Roadmap
+</code></pre>
+<h2 id="42-step-by-step-from-tick-to-screen">4.2 Step-by-step: from tick to screen</h2>
+<h3 id="step-a-market-facts-enter-the-system">Step A — Market facts enter the system</h3>
+<p><strong>Today:</strong> <code>scripts/seed_dev_data.py</code> writes:</p>
+<ul>
+<li>Symbol master rows into Postgres (<code>exchanges</code>, <code>symbols</code>).  </li>
+<li>Synthetic ticks into ClickHouse <code>platform_data.nse_bse_ticks</code>.  </li>
+<li>Materialized view / aggregates produce <code>ohlcv_1m_bars</code>.</li>
+</ul>
+<p><strong>GREEN verification sample:</strong> 10 NSE symbols, 1200 ticks, on the order of ~62 OHLCV bars (run-dependent).</p>
+<p><strong>Future:</strong> Licensed/delayed official or broker market data adapters behind a stable ingest interface (Phase 2). The rest of the stack should not care which adapter wrote the tick.</p>
+<h3 id="step-b-analytical-storage">Step B — Analytical storage</h3>
+<p>ClickHouse stores high-cardinality, append-heavy tick data partitioned by month, ordered by <code>(exchange, symbol, timestamp)</code>.</p>
+<p>Derived 1-minute bars include open/high/low/close/volume/vwap.</p>
+<h3 id="step-c-metadata-research-ledger">Step C — Metadata &amp; research ledger</h3>
+<p>Postgres stores:</p>
+<ul>
+<li>What a symbol <em>is</em> (name, sector, ISIN, exchange).  </li>
+<li>Who the user is / portfolios (<strong>schema-only</strong> for auth &amp; portfolio APIs).  </li>
+<li>Research sessions and messages.</li>
+</ul>
+<h3 id="step-d-gateway-orchestration">Step D — Gateway orchestration</h3>
+<p>FastAPI process opens pools/clients on lifespan:</p>
+<ul>
+<li>Postgres pool  </li>
+<li>ClickHouse client  </li>
+<li>Redis client  </li>
+</ul>
+<p>Routers expose health, symbols, market, research, WebSocket.</p>
+<h3 id="step-e-ai-layer">Step E — AI layer</h3>
+<p>Research endpoint invokes the agent service. The agent <strong>must</strong> use tools that hit Postgres/ClickHouse rather than inventing quotes.</p>
+<h3 id="step-f-web-client">Step F — Web client</h3>
+<p>Dashboard:</p>
+<ol>
+<li>Loads symbols.  </li>
+<li>Loads initial quotes.  </li>
+<li>Opens <code>WS /ws/stream</code>.  </li>
+<li>Posts research queries.</li>
+</ol>
+<p>Vite proxies <code>/api</code>, <code>/health</code>, <code>/ws</code> to <code>localhost:8000</code> in local dev.</p>
+<h3 id="step-g-extension-client">Step G — Extension client</h3>
+<p>Background worker polls REST quotes and pushes metrics into page overlays.</p>
+<h3 id="step-h-mobile-roadmap">Step H — Mobile (<strong>Roadmap</strong>)</h3>
+<p>Flutter app will consume the same REST/WS contracts; no separate business logic fork.</p>
+<h2 id="43-sequence-dashboard-quote-card-update">4.3 Sequence: dashboard quote card update</h2>
+<pre><code>Browser                  Vite                      Gateway                 ClickHouse
+  │                        │                          │                        │
+  │  GET /api/v1/symbols   │                          │                        │
+  │───────────────────────►│ proxy ──────────────────►│── SQL ────────────────►│ Postgres actually
+  │                        │                          │                        │
+  │  GET /api/v1/quotes    │                          │                        │
+  │───────────────────────►│─────────────────────────►│── latest ticks ───────►│
+  │◄───────────────────────│◄─────────────────────────│◄───────────────────────│
+  │                        │                          │                        │
+  │  WS /ws/stream         │                          │                        │
+  │═══════════════════════►│═════════════════════════►│  poll every ~1s        │
+  │  QUOTE_UPDATE           │◄─────────────────────────│◄───────────────────────│
+</code></pre>
+<p>Note: WebSocket is <strong>poll-of-latest</strong>, not an exchange push multicast. Good enough for MVP; not institutional bus-grade streaming (TD-05).</p>
+<h2 id="44-sequence-research-query">4.4 Sequence: research query</h2>
+<pre><code>User → Dashboard → POST /api/v1/research/query
+                      → ResearchAgent
+                           → tool get_latest_quote → ClickHouse
+                           → tool get_symbol_info → Postgres
+                      → persist messages → Postgres
+                      → JSON answer + sources → UI
+</code></pre>
+<h2 id="45-failure-modes-operational">4.5 Failure modes (operational)</h2>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>User-visible effect</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClickHouse down</td>
+<td>Quotes/research fail; ready degraded</td>
+<td><code>/health/ready</code>; restart CH</td>
+</tr>
+<tr>
+<td>Postgres down</td>
+<td>Symbols/research sessions fail</td>
+<td>ready degraded</td>
+</tr>
+<tr>
+<td>Redis down</td>
+<td>ready degraded (Phase 1 treats Redis as required for ready)</td>
+<td>restart Redis</td>
+</tr>
+<tr>
+<td>No Anthropic key</td>
+<td>Research still works in local mode</td>
+<td>expected</td>
+</tr>
+<tr>
+<td>Seed not run</td>
+<td>Empty watchlist / empty quotes</td>
+<td>run <code>seed_dev_data.py</code></td>
+</tr>
+<tr>
+<td>Extension wrong apiBase</td>
+<td>HUD empty</td>
+<td>fix popup config</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="section-5-system-architecture">Section 5 — System Architecture</h1>
+<h2 id="51-logical-architecture">5.1 Logical architecture</h2>
+<pre><code>┌──────────────────────────────────────────────────────────────────┐
+│                        CLIENT PLANE                              │
+│  ┌─────────────┐   ┌──────────────┐   ┌────────────────────┐   │
+│  │ React Web   │   │ Chrome HUD   │   │ Flutter (Roadmap)  │   │
+│  │ Vite + TS   │   │ MV3          │   │                    │   │
+│  └──────┬──────┘   └──────┬───────┘   └─────────┬──────────┘   │
+└─────────┼─────────────────┼─────────────────────┼──────────────┘
+          │ REST/WS         │ REST                │ REST/WS
+┌─────────▼─────────────────▼─────────────────────▼──────────────┐
+│                     FastAPI GATEWAY                              │
+│  health │ symbols │ market │ analytics │ research │ websocket    │
+│  ┌──────────────── research_agent (tools) ─────────────────┐   │
+└──┼───────────────┬──────────────────┬───────────────────────┼───┘
+   │               │                  │                       │
+   ▼               ▼                  ▼                       ▼
+Postgres        ClickHouse          Redis              Anthropic API
+metadata        ticks+OHLCV         cache foundation   (optional)
++ research      analytics           (health today)
+ledger
+</code></pre>
+<h2 id="52-backend-architecture">5.2 Backend architecture</h2>
+<p><strong>Package:</strong> <code>services/gateway</code> (<code>pure-trade-gateway</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/main.py</code></td>
+<td>FastAPI app, CORS, lifespan</td>
+</tr>
+<tr>
+<td><code>app/config.py</code></td>
+<td>Pydantic settings from <code>.env</code></td>
+</tr>
+<tr>
+<td><code>app/routers/*</code></td>
+<td>HTTP/WS endpoints</td>
+</tr>
+<tr>
+<td><code>app/db/postgres.py</code></td>
+<td>Pool + health</td>
+</tr>
+<tr>
+<td><code>app/db/clickhouse.py</code></td>
+<td>Client + market queries</td>
+</tr>
+<tr>
+<td><code>app/db/redis.py</code></td>
+<td>Thin Redis wrapper</td>
+</tr>
+<tr>
+<td><code>app/services/research_agent.py</code></td>
+<td>AI + local tools</td>
+</tr>
+<tr>
+<td><code>app/models/schemas.py</code></td>
+<td>Pydantic response models</td>
+</tr>
+<tr>
+<td><code>tests/*</code></td>
+<td>Unit + integration</td>
+</tr>
+</tbody>
+</table>
+<p>Design rule: <strong>routers stay thin</strong>; DB access and agent logic live in db/services modules.</p>
+<h2 id="53-frontend-architecture">5.3 Frontend architecture</h2>
+<p><strong>Package:</strong> <code>dashboard/</code></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/App.tsx</code></td>
+<td>Single-page UI composition</td>
+</tr>
+<tr>
+<td><code>src/api.ts</code></td>
+<td>REST + WS client helpers</td>
+</tr>
+<tr>
+<td><code>src/styles.css</code></td>
+<td>Styling</td>
+</tr>
+<tr>
+<td><code>vite.config.ts</code></td>
+<td>Dev server :5173 + proxies</td>
+</tr>
+</tbody>
+</table>
+<p>No client-side router yet. No auth UI. No OHLCV charts yet (API exists).</p>
+<h2 id="54-ai-architecture-current">5.4 AI architecture (current)</h2>
+<p>Single <strong>Research Agent</strong> with four tools (see §8). Optional Anthropic Claude model default: <code>claude-sonnet-4-20250514</code>.</p>
+<h2 id="55-data-stores">5.5 Data stores</h2>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Role</th>
+<th>Durability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL 16</td>
+<td>Symbols, users/portfolios schema, research</td>
+<td>Durable relational</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td>Ticks, OHLCV</td>
+<td>Durable columnar analytics</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Cache/coordination foundation</td>
+<td>Ephemeral / AOF in Compose</td>
+</tr>
+</tbody>
+</table>
+<p>TimescaleDB: declared in Compose/migrations; <strong>unused</strong> (no hypertables). Homebrew Postgres verification ran without Timescale.</p>
+<h2 id="56-websocket-architecture">5.6 WebSocket architecture</h2>
+<ul>
+<li>Endpoint: <code>WS /ws/stream?symbols=RELIANCE,TCS</code>  </li>
+<li>Server loop sleeps <code>ws_poll_interval_seconds</code> (default <code>1.0</code>).  </li>
+<li>Emits <code>QUOTE_UPDATE</code> only when payload changes.  </li>
+<li>Clients: dashboard (primary). Extension currently uses REST poll, not WS.</li>
+</ul>
+<h2 id="57-chrome-extension-architecture">5.7 Chrome Extension architecture</h2>
+<p>MV3 service worker + content script + popup. See §10 for messaging and security.</p>
+<h2 id="58-flutter-architecture-roadmap">5.8 Flutter architecture (<strong>Roadmap</strong>)</h2>
+<p>Planned as a thin client:</p>
+<ul>
+<li>Auth against future identity APIs  </li>
+<li>Watchlist + research screens  </li>
+<li>Push notifications for alerts  </li>
+</ul>
+<p>Same gateway contracts; no duplicate business rules in Dart beyond presentation.</p>
+<h2 id="59-infrastructure-topology">5.9 Infrastructure topology</h2>
+<h3 id="path-a-docker-compose-infradocker-composeyml">Path A — Docker Compose (<code>infra/docker-compose.yml</code>)</h3>
+<p>Services: Postgres (Timescale image), ClickHouse, Redis, gateway.</p>
+<p><strong>Current host note:</strong> Docker Desktop was <strong>not installed</strong> during GREEN verification.</p>
+<h3 id="path-b-native-homebrew-verified-green">Path B — Native Homebrew (verified GREEN)</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>How</th>
+<th>Ports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Postgres@16</td>
+<td>Homebrew</td>
+<td>5432</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>Homebrew</td>
+<td>6379</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td>Homebrew cask binary + <code>Pure_Trade/.local/clickhouse/config.xml</code></td>
+<td>8123, 9000</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>uvicorn in <code>.venv</code></td>
+<td>8000</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code>npm run dev</code></td>
+<td>5173</td>
+</tr>
+</tbody>
+</table>
+<h2 id="510-security-architecture-current">5.10 Security architecture (current)</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secrets in env</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>CORS allowlist</td>
+<td>Implemented (<code>CORS_ORIGINS</code>)</td>
+</tr>
+<tr>
+<td>Parameterized SQL</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>AuthN/AuthZ</td>
+<td><strong>Not implemented</strong> (schema has <code>api_key_hash</code>)</td>
+</tr>
+<tr>
+<td>TLS termination</td>
+<td>Local HTTP only today</td>
+</tr>
+<tr>
+<td>Extension host permissions</td>
+<td>Restricted to localhost API + TV/NSE/BSE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="511-observability-missing">5.11 Observability (<strong>missing</strong>)</h2>
+<p>No metrics, tracing, or standardized structured logging pipeline yet (audit gap). Health endpoints are the primary runtime signal.</p>
+<hr />
+<!-- PART: 05 -->
+
+<h1 id="section-6-database-design">Section 6 — Database Design</h1>
+<h2 id="61-design-principles">6.1 Design principles</h2>
+<ol>
+<li><strong>Postgres</strong> holds slowly changing metadata, identity, portfolios, and research transcripts.  </li>
+<li><strong>ClickHouse</strong> holds high-volume market ticks and rollups.  </li>
+<li><strong>Redis</strong> is not a system of record; reserved for cache/pub-sub.  </li>
+<li>Migrations live in git under <code>schemas/</code> and must ship with features that need them.  </li>
+<li>Prefer explicit status labels when schema leads APIs (portfolios today).</li>
+</ol>
+<h2 id="62-postgresql-migrations">6.2 PostgreSQL migrations</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemas/postgres/migrations/001_extensions.sql</code></td>
+<td><code>timescaledb</code>, <code>uuid-ossp</code></td>
+</tr>
+<tr>
+<td><code>002_exchanges_and_symbols.sql</code></td>
+<td>Exchange + symbol master</td>
+</tr>
+<tr>
+<td><code>003_users_portfolios.sql</code></td>
+<td>Users, portfolios, positions</td>
+</tr>
+<tr>
+<td><code>004_research_sessions.sql</code></td>
+<td>Research sessions + messages</td>
+</tr>
+</tbody>
+</table>
+<h3 id="note-on-timescaledb">Note on TimescaleDB</h3>
+<p>Migration enables <code>timescaledb</code>, but <strong>no hypertables</strong> are defined. On Homebrew Postgres used for GREEN verification, Timescale may be absent; platform still functions because nothing depends on Timescale features yet.</p>
+<h2 id="63-table-exchanges">6.3 Table: <code>exchanges</code></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>VARCHAR(8)</code></td>
+<td><strong>PK</strong> — e.g. <code>NSE</code>, <code>BSE</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>TEXT</code></td>
+<td>Not null</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td><code>VARCHAR(2)</code></td>
+<td>Default <code>IN</code></td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td><code>TEXT</code></td>
+<td>Default <code>Asia/Kolkata</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td>Default <code>NOW()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Seeded codes: <strong>NSE</strong>, <strong>BSE</strong>.</p>
+<h2 id="64-table-symbols">6.4 Table: <code>symbols</code></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK, <code>uuid_generate_v4()</code></td>
+</tr>
+<tr>
+<td><code>symbol</code></td>
+<td><code>VARCHAR(32)</code></td>
+<td>Not null</td>
+</tr>
+<tr>
+<td><code>exchange_code</code></td>
+<td><code>VARCHAR(8)</code></td>
+<td>FK → <code>exchanges(code)</code></td>
+</tr>
+<tr>
+<td><code>company_name</code></td>
+<td><code>TEXT</code></td>
+<td>Not null</td>
+</tr>
+<tr>
+<td><code>sector</code></td>
+<td><code>TEXT</code></td>
+<td>Nullable</td>
+</tr>
+<tr>
+<td><code>isin</code></td>
+<td><code>VARCHAR(12)</code></td>
+<td>Nullable</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td><code>BOOLEAN</code></td>
+<td>Default true</td>
+</tr>
+<tr>
+<td><code>listed_at</code></td>
+<td><code>DATE</code></td>
+<td>Nullable</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Constraints/indexes:</p>
+<ul>
+<li><code>UNIQUE (symbol, exchange_code)</code>  </li>
+<li><code>idx_symbols_exchange</code>  </li>
+<li>Partial index <code>idx_symbols_active</code> for active rows  </li>
+</ul>
+<p><strong>API status:</strong> Read APIs implemented.</p>
+<h2 id="65-table-users-schema-only-for-product-auth">6.5 Table: <code>users</code> (<strong>Schema-only</strong> for product auth)</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td></td>
+<td>UNIQUE</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>api_key_hash</code></td>
+<td></td>
+<td>Unused by gateway today</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="66-table-portfolios-schema-only">6.6 Table: <code>portfolios</code> (<strong>Schema-only</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td><code>UUID</code></td>
+<td>FK → users CASCADE</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>base_currency</code></td>
+<td></td>
+<td>Default <code>INR</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+<tr>
+<td>UNIQUE</td>
+<td><code>(user_id, name)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="67-table-positions-schema-only">6.7 Table: <code>positions</code> (<strong>Schema-only</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK</td>
+</tr>
+<tr>
+<td><code>portfolio_id</code></td>
+<td><code>UUID</code></td>
+<td>FK → portfolios CASCADE</td>
+</tr>
+<tr>
+<td><code>symbol_id</code></td>
+<td><code>UUID</code></td>
+<td>FK → symbols</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>NUMERIC(18,4)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>avg_cost</code></td>
+<td><code>NUMERIC(18,4)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+<tr>
+<td>UNIQUE</td>
+<td><code>(portfolio_id, symbol_id)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="68-table-research_sessions">6.8 Table: <code>research_sessions</code></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td><code>UUID</code></td>
+<td>FK SET NULL, nullable</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>API status:</strong> Created implicitly by research query; no list/detail REST UI yet.</p>
+<h2 id="69-table-research_messages">6.9 Table: <code>research_messages</code></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>PK</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td><code>UUID</code></td>
+<td>FK CASCADE</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td></td>
+<td>CHECK <code>user</code> | <code>assistant</code> | <code>system</code></td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td><code>JSONB</code></td>
+<td>Default <code>{}</code> — stores mode/sources</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMPTZ</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Index: <code>idx_research_messages_session (session_id, created_at)</code>.</p>
+<h2 id="610-er-diagram-postgres">6.10 ER diagram (Postgres)</h2>
+<pre><code>                    ┌────────────┐
+                    │ exchanges  │
+                    └─────┬──────┘
+                          │ 1
+                          │
+                          │ *
+                    ┌─────▼──────┐
+          ┌────────►│  symbols   │◄────────┐
+          │         └────────────┘         │
+          │                                │
+          │ *                              │ 1
+   ┌──────┴───────┐                 ┌──────┴──────┐
+   │  positions   │                 │  (quotes in │
+   └──────┬───────┘                 │  ClickHouse)│
+          │ *                       └─────────────┘
+          │
+          │ 1
+   ┌──────▼───────┐       ┌────────────┐
+   │  portfolios  │ *────1│   users    │
+   └──────────────┘       └─────┬──────┘
+                                │ 1
+                                │
+                                │ *
+                      ┌─────────▼──────────┐
+                      │ research_sessions  │
+                      └─────────┬──────────┘
+                                │ 1
+                                │ *
+                      ┌─────────▼──────────┐
+                      │ research_messages  │
+                      └────────────────────┘
+</code></pre>
+<h2 id="611-clickhouse-database-platform_data">6.11 ClickHouse database <code>platform_data</code></h2>
+<h3 id="table-nse_bse_ticks">Table <code>nse_bse_ticks</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol</code></td>
+<td><code>LowCardinality(String)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>exchange</code></td>
+<td><code>LowCardinality(String)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td><code>DateTime64(9, 'Asia/Kolkata')</code></td>
+<td>DoubleDelta + LZ4</td>
+</tr>
+<tr>
+<td><code>bid_price</code></td>
+<td><code>Decimal(18,4)</code></td>
+<td>T64 + ZSTD</td>
+</tr>
+<tr>
+<td><code>ask_price</code></td>
+<td><code>Decimal(18,4)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_trade_price</code></td>
+<td><code>Decimal(18,4)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>last_trade_volume</code></td>
+<td><code>UInt32</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sequence_number</code></td>
+<td><code>UInt64</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Engine: <code>MergeTree</code><br />
+Partition: <code>toYYYYMM(timestamp)</code><br />
+Order: <code>(exchange, symbol, timestamp)</code></p>
+<h3 id="table-ohlcv_1m_bars">Table <code>ohlcv_1m_bars</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol</code>, <code>exchange</code></td>
+<td>LowCardinality(String)</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td><code>DateTime('Asia/Kolkata')</code></td>
+</tr>
+<tr>
+<td><code>open</code>, <code>high</code>, <code>low</code>, <code>close</code></td>
+<td>Decimal(18,4)</td>
+</tr>
+<tr>
+<td><code>volume</code></td>
+<td>UInt64</td>
+</tr>
+<tr>
+<td><code>vwap</code></td>
+<td>Decimal(18,4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="materialized-view-mv_ohlcv_1m">Materialized view <code>mv_ohlcv_1m</code></h3>
+<ul>
+<li>Source: <code>nse_bse_ticks</code>  </li>
+<li>Target: <code>ohlcv_1m_bars</code>  </li>
+<li>Aggregates per minute: open/close via argMin/argMax, high/low, sum volume, volume-weighted VWAP  </li>
+<li>Filter: <code>last_trade_price &gt; 0 AND last_trade_volume &gt; 0</code></li>
+</ul>
+<h2 id="612-redis">6.12 Redis</h2>
+<p>No durable schema. Client supports <code>ping</code>, <code>get</code>, <code>set(ex=)</code>, <code>delete</code>.</p>
+<p><strong>Product key plan (Roadmap / Phase 2+):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Key pattern (proposed)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quote:{exchange}:{symbol}</code></td>
+<td>Hot last quote cache</td>
+</tr>
+<tr>
+<td><code>symbols:active:{exchange}</code></td>
+<td>Cached symbol list</td>
+</tr>
+<tr>
+<td>pub/sub channel <code>quotes</code></td>
+<td>Fan-out (<strong>Roadmap</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>Today Redis is required for <code>/health/ready</code> success but is not yet used to serve quotes.</p>
+<h2 id="613-data-lifecycle">6.13 Data lifecycle</h2>
+<pre><code>1. Symbol master created/updated (Postgres)
+2. Ticks appended (ClickHouse) — seed today; ingest tomorrow
+3. MV updates 1m bars continuously as ticks arrive
+4. Gateway reads latest tick + computes/reads session VWAP
+5. Research messages append-only per session
+6. (Roadmap) TTL cache in Redis for hot quotes
+7. (Roadmap) Retention jobs for raw ticks (e.g. keep hot months)
+</code></pre>
+<h2 id="614-data-quality-rules">6.14 Data quality rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol uniqueness per exchange</td>
+<td>Unique constraint</td>
+</tr>
+<tr>
+<td>Research roles limited</td>
+<td>CHECK constraint</td>
+</tr>
+<tr>
+<td>Position uniqueness per portfolio/symbol</td>
+<td>Unique constraint</td>
+</tr>
+<tr>
+<td>Tick time zone</td>
+<td>Asia/Kolkata in CH types</td>
+</tr>
+<tr>
+<td>No user SQL from clients</td>
+<td>Gateway parameterized queries only</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="section-7-api-architecture">Section 7 — API Architecture</h1>
+<h2 id="71-overview">7.1 Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Base URL (local)</th>
+<th><code>http://localhost:8000</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interactive docs</td>
+<td><code>http://localhost:8000/docs</code></td>
+</tr>
+<tr>
+<td>OpenAPI</td>
+<td><code>http://localhost:8000/openapi.json</code></td>
+</tr>
+<tr>
+<td>Style</td>
+<td>REST JSON + one WebSocket</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td><strong>None implemented</strong> yet</td>
+</tr>
+<tr>
+<td>Error body</td>
+<td><code>{"detail": "..."}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Common status codes: <code>400</code> validation, <code>404</code> not found, <code>503</code> dependency unavailable.</p>
+<h2 id="72-health-apis">7.2 Health APIs</h2>
+<h3 id="get-health"><code>GET /health</code></h3>
+<p>Liveness + dependency map.</p>
+<p>Example (GREEN):</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;dependencies&quot;: {
+    &quot;postgres&quot;: &quot;up&quot;,
+    &quot;clickhouse&quot;: &quot;up&quot;,
+    &quot;redis&quot;: &quot;up&quot;,
+    &quot;anthropic&quot;: &quot;local-mode&quot;
+  }
+}
+</code></pre>
+<p><code>anthropic</code> is <code>configured</code> when API key present, else <code>local-mode</code>.</p>
+<h3 id="get-healthready"><code>GET /health/ready</code></h3>
+<p>Readiness: <code>ok</code> only if postgres + clickhouse + redis are up; otherwise <code>degraded</code>.</p>
+<h2 id="73-symbols-apis">7.3 Symbols APIs</h2>
+<h3 id="get-apiv1symbols"><code>GET /api/v1/symbols</code></h3>
+<p>Query params:</p>
+<ul>
+<li><code>exchange</code> optional (e.g. <code>NSE</code>)  </li>
+<li><code>active_only</code> default true  </li>
+</ul>
+<p>Returns symbol master rows for watchlists.</p>
+<h3 id="get-apiv1symbolssymbol"><code>GET /api/v1/symbols/{symbol}</code></h3>
+<p>Query: <code>exchange=NSE</code> (default).</p>
+<p>404 if unknown.</p>
+<h2 id="74-market-data-apis">7.4 Market data APIs</h2>
+<h3 id="get-apiv1quotessymbol"><code>GET /api/v1/quotes/{symbol}</code></h3>
+<p>Latest quote for one symbol + session VWAP fields as modeled in <code>QuoteResponse</code>.</p>
+<h3 id="get-apiv1quotes"><code>GET /api/v1/quotes</code></h3>
+<p>Query: <code>symbols=RELIANCE,TCS,INFY</code>, optional <code>exchange=NSE</code>.</p>
+<p>Used by dashboard and Chrome extension.</p>
+<h3 id="get-apiv1ohlcvsymbol"><code>GET /api/v1/ohlcv/{symbol}</code></h3>
+<p>Query:</p>
+<ul>
+<li><code>interval=1m</code> (only supported interval today)  </li>
+<li><code>limit</code> 1–500  </li>
+</ul>
+<p>Returns 1-minute bars from ClickHouse.</p>
+<h3 id="get-apiv1analyticssymbolvwap"><code>GET /api/v1/analytics/{symbol}/vwap</code></h3>
+<p>Query: <code>window=session</code> (session window today).</p>
+<p>Example verification note: RELIANCE VWAP around <code>2430.0368</code> with ~120 ticks (seed-dependent).</p>
+<h2 id="75-research-api">7.5 Research API</h2>
+<h3 id="post-apiv1researchquery"><code>POST /api/v1/research/query</code></h3>
+<p>Request:</p>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;What is the session VWAP for RELIANCE and how does it compare to TCS?&quot;,
+  &quot;session_id&quot;: &quot;optional-uuid&quot;
+}
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{
+  &quot;session_id&quot;: &quot;uuid&quot;,
+  &quot;answer&quot;: &quot;...&quot;,
+  &quot;sources&quot;: [{&quot;tool&quot;: &quot;compare_session_vwap&quot;, &quot;symbol&quot;: &quot;RELIANCE&quot;}],
+  &quot;model&quot;: &quot;local-deterministic&quot;,
+  &quot;mode&quot;: &quot;local&quot;
+}
+</code></pre>
+<p>When Anthropic is configured, <code>mode</code> becomes anthropic and <code>model</code> is the Claude model id.</p>
+<h2 id="76-websocket-api">7.6 WebSocket API</h2>
+<h3 id="ws-wsstreamsymbolsreliancetcs"><code>WS /ws/stream?symbols=RELIANCE,TCS</code></h3>
+<p>Server → client message:</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;QUOTE_UPDATE&quot;,
+  &quot;payload&quot;: {
+    &quot;symbol&quot;: &quot;RELIANCE&quot;,
+    &quot;exchange&quot;: &quot;NSE&quot;,
+    &quot;last_trade_price&quot;: 2850.50,
+    &quot;bid_price&quot;: 2850.00,
+    &quot;ask_price&quot;: 2851.00,
+    &quot;last_trade_volume&quot;: 100,
+    &quot;timestamp&quot;: &quot;2026-07-21T10:30:00.123456789+05:30&quot;,
+    &quot;vwap&quot;: 2848.75
+  }
+}
+</code></pre>
+<p>Connection requires non-empty symbol list.</p>
+<h2 id="77-authentication-roadmap">7.7 Authentication (<strong>Roadmap</strong>)</h2>
+<p>Planned directions (not implemented):</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session cookie / JWT for dashboard</td>
+<td>Human users</td>
+</tr>
+<tr>
+<td>API key (<code>users.api_key_hash</code>)</td>
+<td>Automation / extension / partners</td>
+</tr>
+<tr>
+<td>Scoped tokens</td>
+<td>Enterprise tenants</td>
+</tr>
+</tbody>
+</table>
+<p>Until auth ships, treat local gateway as <strong>trusted network only</strong>.</p>
+<h2 id="78-analytics-future-api-surface-roadmap">7.8 Analytics &amp; future API surface (<strong>Roadmap</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path (proposed)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/options/{symbol}/chain</code></td>
+<td>Option chain</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/portfolio</code></td>
+<td>List portfolios</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/v1/portfolio</code></td>
+<td>Create portfolio</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/portfolio/{id}/positions</code></td>
+<td>Positions + MTM</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/risk/{portfolio_id}/summary</code></td>
+<td>Risk metrics</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/v1/alerts</code></td>
+<td>Create alert rules</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/v1/research/sessions</code></td>
+<td>List sessions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="79-client-consumption-map">7.9 Client consumption map</h2>
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Endpoints used today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>symbols, quotes, WS stream, research</td>
+</tr>
+<tr>
+<td>Chrome HUD</td>
+<td>quotes (poll)</td>
+</tr>
+<tr>
+<td>Swagger humans</td>
+<td>all</td>
+</tr>
+<tr>
+<td>Flutter</td>
+<td>none yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="710-versioning-policy">7.10 Versioning policy</h2>
+<p>Current prefix: <code>/api/v1</code>.</p>
+<p>Breaking changes require:</p>
+<ol>
+<li>New version path or negotiated compatibility window  </li>
+<li>Docs update in this book + <code>docs/api/README.md</code>  </li>
+<li>Dashboard/extension compatibility notes</li>
+</ol>
+<hr />
+<!-- PART: 06 -->
+
+<h1 id="section-8-ai-architecture">Section 8 — AI Architecture</h1>
+<h2 id="81-design-contract">8.1 Design contract</h2>
+<p>Pure Trade AI is an <strong>evidence-first research system</strong>, not a free-form stock tip generator.</p>
+<p>Contract:</p>
+<ol>
+<li>Prefer tool results over model priors.  </li>
+<li>Admit when data is missing.  </li>
+<li>Persist Q&amp;A with metadata about tools/mode.  </li>
+<li>Keep a <strong>local deterministic mode</strong> so CI and offline demos work without LLM spend.  </li>
+<li>Never place trades.</li>
+</ol>
+<h2 id="82-research-agent-implemented">8.2 Research Agent (<strong>Implemented</strong>)</h2>
+<p><strong>Code:</strong> <code>services/gateway/app/services/research_agent.py</code><br />
+<strong>Entry:</strong> <code>POST /api/v1/research/query</code></p>
+<h3 id="tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Backing store</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_symbol_info</code></td>
+<td>Postgres</td>
+<td>Company/symbol metadata</td>
+</tr>
+<tr>
+<td><code>get_latest_quote</code></td>
+<td>ClickHouse</td>
+<td>Latest tick + VWAP context</td>
+</tr>
+<tr>
+<td><code>get_ohlcv_bars</code></td>
+<td>ClickHouse</td>
+<td>Recent 1m bars (limit 1–100 in tool)</td>
+</tr>
+<tr>
+<td><code>compare_session_vwap</code></td>
+<td>ClickHouse</td>
+<td>Compare VWAP across 2–5 symbols</td>
+</tr>
+</tbody>
+</table>
+<h3 id="anthropic-path">Anthropic path</h3>
+<ul>
+<li>Enabled when <code>ANTHROPIC_API_KEY</code> non-empty.  </li>
+<li>Default model: <code>claude-sonnet-4-20250514</code> (configurable).  </li>
+<li>Tool-use loop capped at <strong>6 rounds</strong>.  </li>
+<li>On loop failure → fall back to local mode.</li>
+</ul>
+<h3 id="local-path">Local path</h3>
+<ol>
+<li>Extract tickers via regex ∩ known Postgres symbols.  </li>
+<li>Default to <code>RELIANCE,TCS</code> if none found.  </li>
+<li>If query contains <code>vwap</code> or <code>compare</code> → <code>compare_session_vwap</code>.  </li>
+<li>Else → <code>get_latest_quote</code> + <code>get_symbol_info</code> for up to two symbols.</li>
+</ol>
+<h3 id="persistence">Persistence</h3>
+<ul>
+<li><code>_ensure_session</code> creates/reuses <code>research_sessions</code>.  </li>
+<li>Writes <code>research_messages</code> for user and assistant.  </li>
+<li>Metadata includes mode and sources.</li>
+</ul>
+<h2 id="83-market-agent-roadmap">8.3 Market Agent (<strong>Roadmap</strong>)</h2>
+<p>Dedicated agent focused on microstructure and session analytics:</p>
+<table>
+<thead>
+<tr>
+<th>Proposed tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_session_stats</code></td>
+<td>Open, range, VWAP, volume</td>
+</tr>
+<tr>
+<td><code>detect_vwap_cross</code></td>
+<td>LTP vs VWAP state</td>
+</tr>
+<tr>
+<td><code>get_ohlcv_window</code></td>
+<td>Multi-interval bars (when supported)</td>
+</tr>
+<tr>
+<td><code>compare_peers</code></td>
+<td>Sector peer quote/VWAP set</td>
+</tr>
+</tbody>
+</table>
+<h2 id="84-company-agent-roadmap">8.4 Company Agent (<strong>Roadmap</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>Proposed tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_filings</code></td>
+<td>RAG over exchange filings</td>
+</tr>
+<tr>
+<td><code>get_fundamentals_snapshot</code></td>
+<td>Key ratios (when store exists)</td>
+</tr>
+<tr>
+<td><code>get_corporate_actions</code></td>
+<td>Dividends, splits</td>
+</tr>
+<tr>
+<td><code>summarize_earnings</code></td>
+<td>Cited summary</td>
+</tr>
+</tbody>
+</table>
+<h2 id="85-portfolio-agent-roadmap">8.5 Portfolio Agent (<strong>Roadmap</strong>)</h2>
+<p>Depends on Phase 3 APIs.</p>
+<table>
+<thead>
+<tr>
+<th>Proposed tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_portfolio_snapshot</code></td>
+<td>Weights, MTM, cash</td>
+</tr>
+<tr>
+<td><code>explain_top_holdings</code></td>
+<td>Contribution to value</td>
+</tr>
+<tr>
+<td><code>suggest_research_focus</code></td>
+<td>Names needing attention (non-advisory wording)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="86-risk-agent-roadmap">8.6 Risk Agent (<strong>Roadmap</strong>)</h2>
+<table>
+<thead>
+<tr>
+<th>Proposed tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>portfolio_beta_proxy</code></td>
+<td>Simple factor exposures</td>
+</tr>
+<tr>
+<td><code>scenario_shock</code></td>
+<td>Apply index/shock scenarios</td>
+</tr>
+<tr>
+<td><code>concentration_report</code></td>
+<td>HHI / top-N weights</td>
+</tr>
+<tr>
+<td><code>options_risk</code></td>
+<td>Greeks aggregation when options exist</td>
+</tr>
+</tbody>
+</table>
+<h2 id="87-future-mcp-architecture-roadmap-phase-4">8.7 Future MCP architecture (<strong>Roadmap — Phase 4</strong>)</h2>
+<p>Model Context Protocol (MCP) will split tools into servers:</p>
+<pre><code>Research Orchestrator (gateway)
+        │
+        ├─ MCP Market Server     → ClickHouse/Postgres market tools
+        ├─ MCP Portfolio Server  → portfolio ledger tools
+        ├─ MCP Filings Server    → RAG/vector retrieval
+        └─ MCP Risk Server       → risk calculators
+</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Clear tool ownership  </li>
+<li>Independent deploy/scaling  </li>
+<li>Easier third-party tool addition without bloating one Python module  </li>
+</ul>
+<h2 id="88-memory">8.8 Memory</h2>
+<table>
+<thead>
+<tr>
+<th>Memory type</th>
+<th>Today</th>
+<th>Future</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session transcript</td>
+<td>Postgres messages</td>
+<td>+ UI history browser</td>
+</tr>
+<tr>
+<td>User long-term prefs</td>
+<td>None</td>
+<td>Profile store</td>
+</tr>
+<tr>
+<td>Portfolio memory</td>
+<td>Schema only</td>
+<td>Agent tools</td>
+</tr>
+<tr>
+<td>Vector memory</td>
+<td>None</td>
+<td>RAG store</td>
+</tr>
+</tbody>
+</table>
+<h2 id="89-rag-roadmap">8.9 RAG (<strong>Roadmap</strong>)</h2>
+<p>Planned pipeline:</p>
+<ol>
+<li>Ingest filings/news/notes → chunk → embed → vector DB.  </li>
+<li>Retrieve top-k chunks with metadata (source, date).  </li>
+<li>Agent must cite chunk IDs in answers.  </li>
+<li>Refuse when retrieval confidence is low.</li>
+</ol>
+<h2 id="810-evidence-model">8.10 Evidence model</h2>
+<p>Minimum evidence object (current <code>sources</code> is a start):</p>
+<pre><code class="language-json">{
+  &quot;tool&quot;: &quot;get_latest_quote&quot;,
+  &quot;symbol&quot;: &quot;RELIANCE&quot;,
+  &quot;as_of&quot;: &quot;2026-08-05T09:40:00+05:30&quot;,
+  &quot;fields&quot;: [&quot;last_trade_price&quot;, &quot;vwap&quot;]
+}
+</code></pre>
+<p>Future evidence should also cover filing chunk IDs and portfolio snapshot hashes.</p>
+<h2 id="811-safety-product-policy-for-ai">8.11 Safety / product policy for AI</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No order instructions as primary output</td>
+<td>Avoid bot/signal positioning</td>
+</tr>
+<tr>
+<td>Prefer “data shows…” over “you should buy…”</td>
+<td>Intelligence ≠ advice product</td>
+</tr>
+<tr>
+<td>Local mode always available</td>
+<td>Testability and cost control</td>
+</tr>
+<tr>
+<td>Log tool traces</td>
+<td>Auditability</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="section-9-financial-intelligence-engine">Section 9 — Financial Intelligence Engine</h1>
+<h2 id="91-what-engine-means">9.1 What “engine” means</h2>
+<p>The Financial Intelligence Engine is the set of market facts and derived metrics Pure Trade can compute and serve. Some parts are live; some are roadmap designs that must plug into the same gateway patterns.</p>
+<h2 id="92-quotes-implemented">9.2 Quotes (<strong>Implemented</strong>)</h2>
+<p><strong>Definition:</strong> Latest tradable snapshot for a symbol: LTP, bid, ask, last volume, timestamp, plus session VWAP when available.</p>
+<p><strong>Source:</strong> ClickHouse latest tick (+ VWAP calculation/query path in gateway).</p>
+<p><strong>Consumers:</strong> REST quotes, WebSocket stream, dashboard cards, Chrome HUD, research tools.</p>
+<h2 id="93-ohlcv-implemented-api">9.3 OHLCV (<strong>Implemented</strong> API)</h2>
+<p><strong>Definition:</strong> Open/High/Low/Close/Volume bars.</p>
+<p><strong>Current interval:</strong> <code>1m</code> only, from <code>ohlcv_1m_bars</code>.</p>
+<p><strong>Gap:</strong> Dashboard does not chart OHLCV yet (TD-07).</p>
+<h2 id="94-vwap-implemented">9.4 VWAP (<strong>Implemented</strong>)</h2>
+<p><strong>Definition:</strong> Volume-weighted average price for the session window.</p>
+<p><strong>Surfaces:</strong></p>
+<ul>
+<li>Included with quotes  </li>
+<li>Dedicated analytics endpoint  </li>
+<li>Research tool <code>compare_session_vwap</code>  </li>
+<li>HUD overlay  </li>
+</ul>
+<p><strong>Interpretation example:</strong> If LTP is above session VWAP, short-term trade prints are occurring higher than the session’s volume-weighted mean — a descriptive fact, not a trade signal.</p>
+<h2 id="95-option-chain-roadmap">9.5 Option chain (<strong>Roadmap</strong>)</h2>
+<p>Planned metrics per strike/expiry: OI, change in OI, IV, bid/ask, volume.</p>
+<p>Interaction: chain analytics inform Risk Agent and Company/Market research prompts (“positioning”), still without auto-trading.</p>
+<h2 id="96-oi-open-interest-roadmap">9.6 OI — Open Interest (<strong>Roadmap</strong>)</h2>
+<p>Track OI time series; detect builds/unwinds; expose via API and research tools.</p>
+<h2 id="97-greeks-roadmap">9.7 Greeks (<strong>Roadmap</strong>)</h2>
+<p>Delta/gamma/vega/theta for option legs and portfolio aggregates. Requires options data model + pricing assumptions documentation.</p>
+<h2 id="98-risk-roadmap">9.8 Risk (<strong>Roadmap</strong>)</h2>
+<p>Portfolio-level metrics: concentration, scenario shocks, simple factor proxies. Depends on positions APIs + market snapshots.</p>
+<h2 id="99-portfolio-schema-only-phase-3">9.9 Portfolio (<strong>Schema-only → Phase 3</strong>)</h2>
+<p>Ledger of quantities and average cost. Mark-to-market uses quotes engine.</p>
+<h2 id="910-news-roadmap">9.10 News (<strong>Roadmap</strong>)</h2>
+<p>Ingest headlines; optional NLP tags; never silently override market tool facts when answering price questions.</p>
+<h2 id="911-macro-roadmap-phase-6">9.11 Macro (<strong>Roadmap — Phase 6</strong>)</h2>
+<p>Series: CPI, rates, FX, global futures context. Used by Macro Intelligence module and research tools.</p>
+<h2 id="912-how-modules-interact">9.12 How modules interact</h2>
+<pre><code>                 quotes (LTP, bid, ask)
+                        │
+          ┌─────────────┼─────────────┐
+          ▼             ▼             ▼
+     VWAP / OHLCV   Portfolio MTM   HUD / Dashboard
+          │             │
+          └──────┬──────┘
+                 ▼
+          Research tools
+                 │
+                 ├──► Risk scenarios (Roadmap)
+                 ├──► Option / OI / Greeks (Roadmap)
+                 └──► News / Macro citations (Roadmap)
+</code></pre>
+<h2 id="913-worked-example-current-stack">9.13 Worked example (current stack)</h2>
+<p><strong>Question:</strong> “Is RELIANCE trading above its session VWAP versus TCS?”</p>
+<ol>
+<li>Quotes engine loads LTP + VWAP for both.  </li>
+<li>Research tool <code>compare_session_vwap</code> returns numbers.  </li>
+<li>Agent narrates comparison with sources.  </li>
+<li>Dashboard can show the same numbers on cards.  </li>
+<li>HUD shows RELIANCE metrics on TradingView.</li>
+</ol>
+<p>No prediction is required for this workflow to be valuable.</p>
+<hr />
+<!-- PART: 07 -->
+
+<h1 id="section-10-chrome-extension">Section 10 — Chrome Extension</h1>
+<h2 id="101-purpose">10.1 Purpose</h2>
+<p>The <strong>Pure Trade HUD</strong> puts gateway-backed LTP, VWAP, bid, and ask on pages where analysts already work — TradingView, NSE, and BSE — without replacing those sites.</p>
+<p><strong>Path:</strong> <code>extension/chrome-hud/</code><br />
+<strong>Manifest version:</strong> MV3<br />
+<strong>Extension version:</strong> <code>0.1.0</code></p>
+<h2 id="102-files">10.2 Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>Permissions, content scripts, service worker</td>
+</tr>
+<tr>
+<td><code>background.js</code></td>
+<td>Poll API, broadcast metrics, config</td>
+</tr>
+<tr>
+<td><code>content.js</code></td>
+<td>Detect symbol, render overlay, port bridge</td>
+</tr>
+<tr>
+<td><code>popup.html</code> / <code>popup.js</code></td>
+<td>Configure <code>apiBase</code> + symbols</td>
+</tr>
+</tbody>
+</table>
+<h2 id="103-permissions">10.3 Permissions</h2>
+<table>
+<thead>
+<tr>
+<th>Permission / host</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage</code></td>
+<td>Persist apiBase + symbols (<code>chrome.storage.sync</code>)</td>
+</tr>
+<tr>
+<td><code>tabs</code></td>
+<td><code>tabs.sendMessage</code> delivery to content scripts</td>
+</tr>
+<tr>
+<td><code>http://localhost:8000/*</code></td>
+<td>Local gateway</td>
+</tr>
+<tr>
+<td>TradingView / NSE / BSE host patterns</td>
+<td>Content script injection targets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="104-message-flow">10.4 Message flow</h2>
+<pre><code>+----------------+  save config   +---------------------+
+|  Popup UI      |---------------&gt;| chrome.storage.sync |
++-------+--------+                +----------+----------+
+        | GET_CONFIG                          | onChanged
+        v                                     v
++------------------------------------------------------+
+| background.js service worker                         |
+|  poll GET {apiBase}/api/v1/quotes every 1.5s         |
++---------------+----------------------+---------------+
+                |                      |
+                | port postMessage     | tabs.sendMessage
+                v                      v
+        UI_CONTEXT_BRIDGE        content script tabs
+                |
+                v
+        content.js overlay #platform-hud-overlay
+        (LTP, VWAP, bid, ask)
+</code></pre>
+<p>Message type for metrics: <code>QUANT_METRICS_UPDATE</code>.</p>
+<p>Phase 1 fixed an earlier defect where background used the wrong messaging direction for content scripts (TD-01 mitigated).</p>
+<h2 id="105-symbol-detection">10.5 Symbol detection</h2>
+<p>Content script matches page title/body/URL against a hard-coded universe of ~10 liquid NSE names (same family as seed list). Detection can send <code>SET_SYMBOLS</code> back to background.</p>
+<p><strong>Limitation (TD-09):</strong> Hard-coded detector does not cover the full symbol master dynamically.</p>
+<h2 id="106-security-model">10.6 Security model</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host allowlist</td>
+<td>Only declared hosts get content scripts</td>
+</tr>
+<tr>
+<td>API base configurable</td>
+<td>Default <code>http://localhost:8000</code></td>
+</tr>
+<tr>
+<td>No order capability</td>
+<td>Overlay is display-only</td>
+</tr>
+<tr>
+<td>No broad <code>&lt;all_urls&gt;</code></td>
+<td>Avoids unnecessary page access</td>
+</tr>
+<tr>
+<td>CORS on gateway</td>
+<td>Must allow <code>chrome-extension://*</code> origins when calling from extension contexts that need it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="107-operator-instructions">10.7 Operator instructions</h2>
+<ol>
+<li>Start gateway on <code>:8000</code> with healthy deps.  </li>
+<li>Chrome → Extensions → Load unpacked → select <code>extension/chrome-hud/</code>.  </li>
+<li>Open popup → confirm API base + symbols.  </li>
+<li>Open TradingView chart for a known symbol.  </li>
+<li>Confirm overlay updates ~1.5s.</li>
+</ol>
+<p>Package validation (manifest JSON + JS syntax) is <strong>GREEN</strong>; live overlay remains a manual check.</p>
+<h2 id="108-future-extension-work-roadmap">10.8 Future extension work (<strong>Roadmap</strong>)</h2>
+<ul>
+<li>Subscribe to WebSocket instead of REST poll  </li>
+<li>Dynamic symbol list from <code>/api/v1/symbols</code>  </li>
+<li>Auth headers when API keys exist  </li>
+<li>Optional research mini-panel  </li>
+</ul>
+<hr />
+<h1 id="section-11-business-model">Section 11 — Business Model</h1>
+<blockquote>
+<p>This section is a <strong>strategy proposal</strong>, not a claim of live revenue or launched billing.</p>
+</blockquote>
+<h2 id="111-target-customers">11.1 Target customers</h2>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Need</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advanced retail / serious self-directed</td>
+<td>HUD + research + later portfolio intel</td>
+<td>Product-led subscription</td>
+</tr>
+<tr>
+<td>Prop / small research desks</td>
+<td>Shared gateway, APIs, evidence trails</td>
+<td>Team / enterprise seats</td>
+</tr>
+<tr>
+<td>Indie quant builders</td>
+<td>Market + research APIs</td>
+<td>API plan</td>
+</tr>
+<tr>
+<td>Educators / communities</td>
+<td>Teaching intelligence workflows (not tips)</td>
+<td>Seat bundles</td>
+</tr>
+<tr>
+<td>Fintech partners</td>
+<td>Embedded intelligence widgets/API</td>
+<td>Licensing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Non-customers by design:</strong> users seeking auto-trading bots or tip channels.</p>
+<h2 id="112-value-metric">11.2 Value metric</h2>
+<p>Bill against <strong>intelligence utility</strong>, not trades executed:</p>
+<ul>
+<li>Seats  </li>
+<li>Research queries / tool calls  </li>
+<li>API rate tiers  </li>
+<li>Optional premium data packs (when licensed)</li>
+</ul>
+<h2 id="113-pricing-strategy-proposed">11.3 Pricing strategy (proposed)</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Who</th>
+<th>Includes (target)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Free / Local</strong></td>
+<td>Builders</td>
+<td>Self-host OSS core; local research mode</td>
+</tr>
+<tr>
+<td><strong>Pro</strong></td>
+<td>Individuals</td>
+<td>Hosted dashboard, HUD, higher research limits, Claude mode</td>
+</tr>
+<tr>
+<td><strong>Team</strong></td>
+<td>Desks</td>
+<td>Shared workspaces, audit exports, SSO later</td>
+</tr>
+<tr>
+<td><strong>Enterprise</strong></td>
+<td>Institutions</td>
+<td>VPC/on-prem, SLA, custom data connectors, procurement</td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Developers</td>
+<td>Metered market/research API keys</td>
+</tr>
+</tbody>
+</table>
+<p>Exact INR/USD numbers are intentionally unset until packaging and data licensing costs are known.</p>
+<h2 id="114-subscription-model">11.4 Subscription model</h2>
+<ul>
+<li>Monthly / annual seats for Pro/Team  </li>
+<li>Fair-use research quotas with soft then hard limits  </li>
+<li>Clear labeling when answers use local vs frontier models (cost transparency)</li>
+</ul>
+<h2 id="115-enterprise-model">11.5 Enterprise model</h2>
+<ul>
+<li>Contracted seats + platform fee  </li>
+<li>Optional dedicated ClickHouse/Postgres  </li>
+<li>Data processing agreements  </li>
+<li>Feature flags for MCP/RAG modules  </li>
+<li>Priority support and onboarding</li>
+</ul>
+<h2 id="116-api-model">11.6 API model</h2>
+<ul>
+<li>Key-authenticated <code>/api/v1/*</code>  </li>
+<li>Separate quotas for quotes vs research  </li>
+<li>WebSocket connection limits  </li>
+<li>Sandbox with synthetic seed data for prospects</li>
+</ul>
+<h2 id="117-future-licensing">11.7 Future licensing</h2>
+<ul>
+<li>Licensed delayed NSE/BSE feeds as add-on  </li>
+<li>Partner redistribution of Pure Trade HUD for broker education wings (intelligence-only)  </li>
+<li>White-label research panel for non-competing platforms</li>
+</ul>
+<h2 id="118-revenue-strategy-principles">11.8 Revenue strategy principles</h2>
+<ol>
+<li>Never monetize by selling opaque “signals” as the core SKU.  </li>
+<li>Keep self-host path credible (trust + adoption).  </li>
+<li>Align gross margin with LLM spend (pass-through or included buckets).  </li>
+<li>Data licensing costs must be modeled before promising live ticks in Pro.  </li>
+<li>Enterprise closes only after Phase 2–3 credibility (live data + identity/portfolio).</li>
+</ol>
+<hr />
+<h1 id="section-12-technology-stack">Section 12 — Technology Stack</h1>
+<h2 id="121-stack-table">12.1 Stack table</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gateway language</td>
+<td>Python ≥3.12 (local verified on 3.14)</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>API framework</td>
+<td>FastAPI + Uvicorn</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>React 18 + TypeScript + Vite 5</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>Chrome MV3 (vanilla JS)</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>OLTP / metadata</td>
+<td>PostgreSQL 16</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Analytics OLAP</td>
+<td>ClickHouse</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis 7</td>
+<td>Foundation implemented</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Anthropic Claude tool use + local fallback</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Docker Compose</td>
+<td>Present; Docker Desktop missing on verify host</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Flutter</td>
+<td>Roadmap</td>
+</tr>
+<tr>
+<td>Agent protocol</td>
+<td>MCP</td>
+<td>Roadmap</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>RAG / vector DB</td>
+<td>Roadmap</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>GitHub Actions</td>
+<td>Implemented</td>
+</tr>
+</tbody>
+</table>
+<h2 id="122-why-each-technology">12.2 Why each technology</h2>
+<h3 id="fastapi">FastAPI</h3>
+<ul>
+<li>Native OpenAPI / Swagger for handbook-grade API docs  </li>
+<li>Async-friendly WebSocket support  </li>
+<li>Strong Pydantic validation culture  </li>
+</ul>
+<p><strong>Alternatives:</strong> Django/DRF (heavier), Flask (more glue), Go Fiber (faster but slower AI ecosystem iteration).<br />
+<strong>Trade-off:</strong> Python GIL vs productivity for AI tooling — acceptable for gateway MVP.</p>
+<h3 id="postgresql">PostgreSQL</h3>
+<ul>
+<li>Relational integrity for symbols/portfolios/research  </li>
+<li>Ubiquitous ops knowledge  </li>
+</ul>
+<p><strong>Alternatives:</strong> MySQL, Cockroach.<br />
+<strong>Trade-off:</strong> Timescale declared early but unused — simplify later if still unused.</p>
+<h3 id="clickhouse">ClickHouse</h3>
+<ul>
+<li>Designed for append-heavy ticks and fast aggregates  </li>
+<li>Materialized views for OHLCV  </li>
+</ul>
+<p><strong>Alternatives:</strong> Timescale only, Druid, BigQuery.<br />
+<strong>Trade-off:</strong> Operational complexity vs Postgres-only — justified by tick volume ambitions.</p>
+<h3 id="redis">Redis</h3>
+<ul>
+<li>Low-latency cache and future pub/sub fan-out  </li>
+</ul>
+<p><strong>Alternatives:</strong> In-process cache (not multi-instance safe), NATS.<br />
+<strong>Trade-off:</strong> Extra moving part early — Phase 1 added it as foundation before heavy use.</p>
+<h3 id="react-vite">React + Vite</h3>
+<ul>
+<li>Fast DX, typed UI, huge hiring pool  </li>
+</ul>
+<p><strong>Alternatives:</strong> Next.js (SSR not required yet), SvelteKit.<br />
+<strong>Trade-off:</strong> SPA simplicity vs SEO — fine for authenticated app later.</p>
+<h3 id="chrome-mv3">Chrome MV3</h3>
+<ul>
+<li>Meets users on TradingView  </li>
+</ul>
+<p><strong>Alternatives:</strong> Bookmarklet, Electron overlay.<br />
+<strong>Trade-off:</strong> Extension review + permission constraints.</p>
+<h3 id="anthropic-claude">Anthropic Claude</h3>
+<ul>
+<li>Reliable tool-use patterns for research agents  </li>
+</ul>
+<p><strong>Alternatives:</strong> OpenAI, local LLMs.<br />
+<strong>Trade-off:</strong> Cost/vendor — mitigated by local deterministic mode.</p>
+<h3 id="flutter-roadmap">Flutter (<strong>Roadmap</strong>)</h3>
+<ul>
+<li>One codebase for iOS/Android for intelligence client  </li>
+</ul>
+<p><strong>Alternatives:</strong> React Native, native Kotlin/Swift.  </p>
+<h2 id="123-cross-cutting-trade-offs">12.3 Cross-cutting trade-offs</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split Postgres/ClickHouse</td>
+<td>Right store for each workload</td>
+<td>Dual ops</td>
+</tr>
+<tr>
+<td>WS poll of latest</td>
+<td>Simple MVP streaming</td>
+<td>Not true push (TD-05)</td>
+</tr>
+<tr>
+<td>Synthetic seed</td>
+<td>Full demos without licenses</td>
+<td>Must not be mistaken for live market</td>
+</tr>
+<tr>
+<td>Schema ahead of portfolio APIs</td>
+<td>Faster Phase 3 start</td>
+<td>Drift risk (TD-04)</td>
+</tr>
+<tr>
+<td>Native Homebrew verify path</td>
+<td>Unblocked without Docker Desktop</td>
+<td>Docs must mention two run paths</td>
+</tr>
+</tbody>
+</table>
+<h2 id="124-version-pins-indicative">12.4 Version pins (indicative)</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Pin / image notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gateway Dockerfile</td>
+<td><code>python:3.12-slim</code></td>
+</tr>
+<tr>
+<td>Compose Postgres</td>
+<td><code>timescale/timescaledb:latest-pg16</code></td>
+</tr>
+<tr>
+<td>Compose ClickHouse</td>
+<td><code>clickhouse/clickhouse-server:24.3</code></td>
+</tr>
+<tr>
+<td>Compose Redis</td>
+<td><code>redis:7.4-alpine</code></td>
+</tr>
+<tr>
+<td>Dashboard Node CI</td>
+<td>Node 20</td>
+</tr>
+<tr>
+<td>ClickHouse native verify</td>
+<td>Homebrew cask build <code>26.7.x</code> family</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<!-- PART: 08 -->
+
+<h1 id="section-13-development-roadmap">Section 13 — Development Roadmap</h1>
+<h2 id="131-phase-model">13.1 Phase model</h2>
+<p>Pure Trade ships in <strong>gated phases</strong>. A phase is complete only when:</p>
+<ol>
+<li>Scope features are implemented.  </li>
+<li>Tests pass for the new surface.  </li>
+<li>Docs/diagrams updated.  </li>
+<li>Exit report exists under <code>docs/phases/</code> (for formal phases).  </li>
+<li>Founder <strong>approves</strong> before the next phase starts.</li>
+</ol>
+<h2 id="132-completed-phases">13.2 Completed phases</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Name</th>
+<th>Status</th>
+<th>Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Initialization + Audit</td>
+<td><strong>Complete</strong></td>
+<td>Import MVP → Pure Trade identity; <code>PROJECT_AUDIT.md</code></td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Platform Foundation</td>
+<td><strong>Complete</strong></td>
+<td>Redis foundation, HUD messaging fix, GitHub Actions CI, expanded offline tests, architecture/API/schema docs</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 1 intentionally excluded: Flutter, MCP, RAG, live feeds, portfolio APIs, risk engines.</p>
+<h2 id="133-current-phase">13.3 Current phase</h2>
+<p><strong>Between Phase 1 and Phase 2.</strong></p>
+<ul>
+<li>Full-stack verification: <strong>GREEN</strong> (2026-08-05) on native Homebrew stack.  </li>
+<li>Phase 2 <strong>not started</strong> — waiting for explicit approval.  </li>
+<li>Git commit of verification fixes may also be awaiting approval (see verification doc).</li>
+</ul>
+<h2 id="134-future-phases">13.4 Future phases</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Name</th>
+<th>Scope (summary)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2</strong></td>
+<td>Market Data Plane</td>
+<td>Ingest adapters (licensed/delayed), tick pipeline hardening, Redis quote cache, stream improvements</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Identity &amp; Portfolio Intelligence</td>
+<td>Auth, portfolio CRUD, positions, MTM/PnL APIs + UI</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>MCP + RAG Research</td>
+<td>MCP tool servers, vector retrieval over filings/notes, stronger evidence</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Risk &amp; Company Intelligence</td>
+<td>Risk metrics, fundamentals, corporate actions</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Macro + Flutter + Hardening</td>
+<td>Macro datasets, mobile client, observability, security hardening</td>
+</tr>
+</tbody>
+</table>
+<h2 id="135-estimated-roadmap">13.5 Estimated roadmap</h2>
+<table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Outcome</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Near term</td>
+<td>Phase 2 ingest interfaces + safer streaming/cache</td>
+<td>Medium — blocked on licensing + approval</td>
+</tr>
+<tr>
+<td>~4–6 months</td>
+<td>Credible v1 FIOS (through Phase 6 slice)</td>
+<td>Medium — depends on feed licensing, team capacity, Docker/CI maturity</td>
+</tr>
+<tr>
+<td>After v1</td>
+<td>Enterprise packaging, API monetization, options intelligence</td>
+<td>Low–medium</td>
+</tr>
+</tbody>
+</table>
+<h2 id="136-dependency-graph">13.6 Dependency graph</h2>
+<pre><code>Phase 1 foundation ──► Phase 2 market plane ──► Phase 3 identity/portfolio
+                              │                         │
+                              └──────────► Phase 4 MCP/RAG
+                                                │
+                              Phase 3 ──────────► Phase 5 risk/company
+                                                │
+                              Phase 5 ──────────► Phase 6 macro/Flutter/hardening
+</code></pre>
+<p>Live market data (Phase 2) unlocks trustworthy Pro positioning. Portfolio (Phase 3) unlocks Risk (Phase 5). RAG (Phase 4) can partially proceed in parallel once market tools are stable.</p>
+<hr />
+<h1 id="section-14-current-project-status">Section 14 — Current Project Status</h1>
+<h2 id="141-verification-snapshot-authoritative-for-runtime">14.1 Verification snapshot (authoritative for runtime)</h2>
+<p>From <code>FULL_STACK_VERIFICATION.md</code> (2026-08-05):</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React Dashboard</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>FastAPI Gateway</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>Swagger</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td>GREEN (native)</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>Seed data</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>Quotes / OHLCV / VWAP / Research / WS</td>
+<td>GREEN</td>
+</tr>
+<tr>
+<td>Extension package</td>
+<td>GREEN (manual live HUD)</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><strong>20 passed</strong>, ruff clean</td>
+</tr>
+<tr>
+<td>Docker Desktop</td>
+<td>Not installed (native path used)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Dashboard GREEN" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/green-dashboard.png" /></p>
+<p><img alt="API docs GREEN" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/green-docs.png" /></p>
+<h2 id="142-whats-complete">14.2 What's complete</h2>
+<ul>
+<li>Product rebrand to Pure Trade  </li>
+<li>Gateway market + symbols + research + health + WS  </li>
+<li>Dashboard watchlist + research UI  </li>
+<li>Chrome HUD with Phase 1 messaging fix  </li>
+<li>Redis client + health/ready integration  </li>
+<li>CI workflows for gateway, dashboard, extension  </li>
+<li>Seed script for synthetic demo universe  </li>
+<li>Compose file for containerized path  </li>
+<li>Phase docs + architecture/API/schema docs  </li>
+<li>This Master Book v1.0  </li>
+</ul>
+<h2 id="143-whats-pending">14.3 What's pending</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 2 approval</td>
+<td>Required before ingest work</td>
+</tr>
+<tr>
+<td>Live NSE/BSE feed</td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>Schema only</td>
+</tr>
+<tr>
+<td>Portfolio APIs/UI</td>
+<td>Schema only</td>
+</tr>
+<tr>
+<td>OHLCV charts in UI</td>
+<td>API exists</td>
+</tr>
+<tr>
+<td>Flutter / MCP / RAG</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Risk / Company / Macro modules</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Observability stack</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>Docker Desktop on verify host</td>
+<td>Optional if native stack maintained</td>
+</tr>
+<tr>
+<td>Extension live HUD check</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td>Commit of CH client fixes</td>
+<td>Awaiting approval per verification note</td>
+</tr>
+</tbody>
+</table>
+<h2 id="144-known-limitations">14.4 Known limitations</h2>
+<ol>
+<li>Market data is <strong>synthetic</strong> until Phase 2.  </li>
+<li>WebSocket is <strong>poll-based</strong>, not exchange push.  </li>
+<li>Redis not yet used for quote caching.  </li>
+<li>No authentication on gateway.  </li>
+<li>Timescale unused.  </li>
+<li>Dashboard is a single page without portfolios/charts.  </li>
+<li>Extension symbol detector is hard-coded.  </li>
+<li>Local Python may be 3.14 vs Docker 3.12.  </li>
+</ol>
+<h2 id="145-technical-debt-register">14.5 Technical debt register</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TD-01</td>
+<td>High</td>
+<td>Extension messaging wrong direction</td>
+<td><strong>Mitigated in Phase 1</strong></td>
+</tr>
+<tr>
+<td>TD-02</td>
+<td>High</td>
+<td>No live market feed</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-03</td>
+<td>High/ops</td>
+<td>Docker missing on host</td>
+<td>Open (workaround: native)</td>
+</tr>
+<tr>
+<td>TD-04</td>
+<td>Medium</td>
+<td>Portfolio schema ahead of APIs</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-05</td>
+<td>Medium</td>
+<td>WS poll not push</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-06</td>
+<td>Medium</td>
+<td>CI lacks service containers</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-07</td>
+<td>Medium</td>
+<td>Dashboard missing charts/auth/portfolios</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-08</td>
+<td>Medium</td>
+<td>ClickHouse init/upgrade path</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-09</td>
+<td>Low</td>
+<td>Hard-coded extension symbols</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-10</td>
+<td>Low</td>
+<td>npm audit transitive issues</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-11</td>
+<td>Low</td>
+<td>Python 3.14 vs 3.12 mismatch</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>TD-12</td>
+<td>Process</td>
+<td>Engineering rules not fully CI-enforced</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<h2 id="146-honest-product-readiness-statement">14.6 Honest product readiness statement</h2>
+<p>Pure Trade <strong>v0.1.0</strong> is a <strong>working Financial Intelligence MVP loop</strong> (symbols → ticks → quotes/VWAP/OHLCV → research → web + HUD) on seeded data.</p>
+<p>It is <strong>not</strong> yet a production market data platform, not a portfolio product, and not an enterprise AI research terminal.</p>
+<hr />
+<h1 id="section-15-engineering-rules">Section 15 — Engineering Rules</h1>
+<h2 id="151-coding-standards">15.1 Coding standards</h2>
+<ol>
+<li>Match existing module style; no drive-by refactors.  </li>
+<li>Routers thin; business logic in services/db layers.  </li>
+<li>Type hints in new Python; TypeScript strictness as configured.  </li>
+<li>Ruff must pass for gateway changes.  </li>
+<li>No secrets in git; use <code>.env</code> (never commit real keys).  </li>
+<li>Parameterized SQL only.  </li>
+<li>Product identity: reject trading-bot / signal / prediction framing in UI copy and agent prompts.</li>
+</ol>
+<h2 id="152-git-workflow">15.2 Git workflow</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branch used</td>
+<td><code>production-release</code> (current working branch historically)</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Only with explicit founder/user approval</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Only with separate explicit approval</td>
+</tr>
+<tr>
+<td>Phase gate</td>
+<td>No Phase N+1 without approval after Phase N exit</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>Prefer why over what; concise</td>
+</tr>
+</tbody>
+</table>
+<h2 id="153-testing-strategy">15.3 Testing strategy</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Expectation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit / offline</td>
+<td>pytest</td>
+<td>Validation and mocked paths always run in CI</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>pytest + live deps</td>
+<td>Skip cleanly when <code>/health/ready</code> degraded</td>
+</tr>
+<tr>
+<td>Lint</td>
+<td>ruff</td>
+<td>CI gate</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code>npm run build</code></td>
+<td>CI gate</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>manifest parse + <code>node --check</code></td>
+<td>CI gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Current count:</strong> 20 tests passing under GREEN stack.</p>
+<p>Every new module must add tests for its happy path and key validation errors.</p>
+<h2 id="154-approval-process">15.4 Approval process</h2>
+<pre><code>Propose phase scope
+    → Implement
+    → Tests + docs + migrations
+    → Phase exit artifacts
+    → Founder review
+    → Explicit approval
+    → Next phase may start
+</code></pre>
+<p>Also requires approval for: git commit, git push, large disk deletions outside agreed safe lists, starting Phase 2+.</p>
+<h2 id="155-documentation-process">15.5 Documentation process</h2>
+<table>
+<thead>
+<tr>
+<th>Change type</th>
+<th>Required docs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New API</td>
+<td><code>docs/api/README.md</code> + this Master Book §7</td>
+</tr>
+<tr>
+<td>Schema change</td>
+<td>migration file + <code>docs/schema/README.md</code> + §6</td>
+</tr>
+<tr>
+<td>Architecture change</td>
+<td><code>docs/architecture.md</code> + §5</td>
+</tr>
+<tr>
+<td>Phase completion</td>
+<td><code>docs/phases/phase-N-*.md</code></td>
+</tr>
+<tr>
+<td>Verification</td>
+<td><code>FULL_STACK_VERIFICATION.md</code> or successor</td>
+</tr>
+<tr>
+<td>Product identity change</td>
+<td>§1–§2 of this book</td>
+</tr>
+</tbody>
+</table>
+<h2 id="156-definition-of-done-feature">15.6 Definition of Done (feature)</h2>
+<ol>
+<li>Code complete behind clear status (Implemented).  </li>
+<li>Migration if needed.  </li>
+<li>Tests added/updated.  </li>
+<li>Docs updated.  </li>
+<li>Manual or automated verification note when touching runtime paths.  </li>
+<li>No undeclared scope creep into later phases.</li>
+</ol>
+<hr />
+<!-- PART: 09 -->
+
+<h1 id="section-16-future-vision">Section 16 — Future Vision</h1>
+<h2 id="161-three-year-vision">16.1 Three-year vision</h2>
+<p>By year three, Pure Trade should be a credible <strong>Financial Intelligence OS</strong> for Indian markets with:</p>
+<ol>
+<li><strong>Licensed market data plane</strong> feeding ClickHouse continuously.  </li>
+<li><strong>Identity + portfolio intelligence</strong> used daily by Pro/Team customers.  </li>
+<li><strong>MCP-separated tool servers</strong> and <strong>RAG-cited</strong> company research.  </li>
+<li><strong>Risk module</strong> that explains concentration and scenarios without pretending to be a broker.  </li>
+<li><strong>Flutter client</strong> for on-the-go watchlist + alerts + research.  </li>
+<li><strong>HUD</strong> that feels native on charting sites.  </li>
+<li><strong>API business</strong> for builders who want intelligence primitives.</li>
+</ol>
+<p>Organizationally: a small product-engineering team operating with phase discipline, strong evidence standards, and clear non-goals (no trading bot pivot).</p>
+<h2 id="162-five-year-vision">16.2 Five-year vision</h2>
+<p>By year five, Pure Trade aims to be the default <strong>intelligence layer above brokers and charting tools</strong> for a meaningful share of serious Indian market participants:</p>
+<ul>
+<li>Multi-asset intelligence beyond cash equities (still intelligence-first).  </li>
+<li>Enterprise deployments with SSO, audit exports, VPC.  </li>
+<li>Partner ecosystem distributing HUD/research panels under license.  </li>
+<li>Macro + company + portfolio + options positioning in one evidence graph.  </li>
+<li>Internationalization option (other markets) only after India depth is excellent.</li>
+</ul>
+<h2 id="163-expansion-possibilities">16.3 Expansion possibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Expansion</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Options intelligence</td>
+<td>After solid cash equity ingest + data license</td>
+</tr>
+<tr>
+<td>Commodities / FX intel</td>
+<td>Separate market adapters; same OS pattern</td>
+</tr>
+<tr>
+<td>Broker read-only holdings import</td>
+<td>Strictly non-execution; user consent</td>
+</tr>
+<tr>
+<td>Education SKUs</td>
+<td>Curriculum around intelligence workflows</td>
+</tr>
+<tr>
+<td>White-label research</td>
+<td>Contracts that preserve evidence standards</td>
+</tr>
+</tbody>
+</table>
+<h2 id="164-enterprise-roadmap">16.4 Enterprise roadmap</h2>
+<ol>
+<li>AuthN/Z + tenancy  </li>
+<li>Audit log of research tool traces  </li>
+<li>SLOs on quote freshness and API availability  </li>
+<li>Private networking / on-prem Compose or K8s charts  </li>
+<li>Procurement-friendly security docs  </li>
+<li>Custom connectors for house research repositories (RAG)</li>
+</ol>
+<h2 id="165-what-must-remain-true">16.5 What must remain true</h2>
+<p>Even at year five:</p>
+<ul>
+<li>Pure Trade is not the broker of record.  </li>
+<li>AI answers remain tool- and citation-backed.  </li>
+<li>Humans decide trades.  </li>
+<li>Marketing language stays subordinate to engineering truth.</li>
+</ul>
+<hr />
+<h1 id="section-17-appendix">Section 17 — Appendix</h1>
+<h2 id="a-repository-folder-structure">A. Repository &amp; folder structure</h2>
+<pre><code>Pure_Trade/
+├── PURE_TRADE_MASTER_BOOK_v1.0.md          ← this book (assembled)
+├── PURE_TRADE_MASTER_BOOK_v1.0.pdf
+├── PROJECT_AUDIT.md
+├── FULL_STACK_VERIFICATION.md
+├── README.md
+├── .env.example
+├── .github/workflows/ci.yml
+├── dashboard/                              React + Vite
+│   └── src/   App.tsx, api.ts, styles.css
+├── docs/
+│   ├── architecture.md
+│   ├── api/README.md
+│   ├── schema/README.md
+│   ├── phases/                             Phase 1 exit reports
+│   ├── live/                               Screenshots + verify logs
+│   └── master_book/                        Source parts for this book
+├── extension/chrome-hud/                   MV3 HUD
+├── infra/docker-compose.yml
+├── schemas/
+│   ├── postgres/migrations/                001–004
+│   └── clickhouse/init/                    001_platform_data.sql
+├── scripts/
+│   ├── seed_dev_data.py
+│   ├── requirements.txt
+│   └── build_master_book.py
+└── services/gateway/
+    ├── app/   main, config, routers, db, services, models
+    └── tests/
+</code></pre>
+<p>No <code>mobile/</code> Flutter tree yet.</p>
+<h2 id="b-glossary">B. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIOS</td>
+<td>Financial Intelligence Operating System</td>
+</tr>
+<tr>
+<td>LTP</td>
+<td>Last trade price</td>
+</tr>
+<tr>
+<td>VWAP</td>
+<td>Volume-weighted average price</td>
+</tr>
+<tr>
+<td>OHLCV</td>
+<td>Open, High, Low, Close, Volume</td>
+</tr>
+<tr>
+<td>OI</td>
+<td>Open interest (options/futures)</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>Heads-up display overlay (Chrome extension)</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Model Context Protocol</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Retrieval-Augmented Generation</td>
+</tr>
+<tr>
+<td>Seed data</td>
+<td>Synthetic ticks/symbols for local demos</td>
+</tr>
+<tr>
+<td>Ready</td>
+<td><code>/health/ready</code> — deps required for serving</td>
+</tr>
+<tr>
+<td>Local mode</td>
+<td>Research without Anthropic API key</td>
+</tr>
+<tr>
+<td>Phase gate</td>
+<td>Approval barrier between roadmap phases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-architecture-decision-records-selected">C. Architecture decision records (selected)</h2>
+<h3 id="adr-001-split-postgres-and-clickhouse">ADR-001 — Split Postgres and ClickHouse</h3>
+<p><strong>Decision:</strong> Metadata/research in Postgres; ticks/OHLCV in ClickHouse.<br />
+<strong>Why:</strong> Different access patterns and volume.<br />
+<strong>Status:</strong> Accepted / implemented.</p>
+<h3 id="adr-002-evidence-first-research-agent">ADR-002 — Evidence-first research agent</h3>
+<p><strong>Decision:</strong> Agent must call tools for market facts; local fallback required.<br />
+<strong>Why:</strong> Trust and testability.<br />
+<strong>Status:</strong> Accepted / implemented.</p>
+<h3 id="adr-003-no-execution-in-product-core">ADR-003 — No execution in product core</h3>
+<p><strong>Decision:</strong> Pure Trade will not place orders.<br />
+<strong>Why:</strong> Mission clarity; regulatory and brand risk.<br />
+<strong>Status:</strong> Accepted / standing rule.</p>
+<h3 id="adr-004-websocket-poll-mvp">ADR-004 — WebSocket poll MVP</h3>
+<p><strong>Decision:</strong> Poll latest quotes on an interval for WS fan-out.<br />
+<strong>Why:</strong> Simple correctness for seeded demo.<br />
+<strong>Status:</strong> Accepted for MVP; revisit in Phase 2 (TD-05).</p>
+<h3 id="adr-005-redis-early-cache-later">ADR-005 — Redis early, cache later</h3>
+<p><strong>Decision:</strong> Ship Redis client + health in Phase 1 before quote cache.<br />
+<strong>Why:</strong> Unblock foundation and ready probes.<br />
+<strong>Status:</strong> Accepted; product cache pending Phase 2+.</p>
+<h3 id="adr-006-phase-approval-gates">ADR-006 — Phase approval gates</h3>
+<p><strong>Decision:</strong> Do not start next phase without explicit approval.<br />
+<strong>Why:</strong> Prevent scope collapse and identity drift.<br />
+<strong>Status:</strong> Process rule in force.</p>
+<h2 id="d-screenshots-verification-evidence">D. Screenshots &amp; verification evidence</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/live/green-dashboard.png</code></td>
+<td>Dashboard with seeded quotes (GREEN)</td>
+</tr>
+<tr>
+<td><code>docs/live/green-docs.png</code></td>
+<td>Swagger UI (GREEN)</td>
+</tr>
+<tr>
+<td><code>docs/live/dashboard.png</code></td>
+<td>Earlier live dashboard capture</td>
+</tr>
+<tr>
+<td><code>docs/live/api-docs.png</code></td>
+<td>Earlier API docs capture</td>
+</tr>
+<tr>
+<td><code>docs/live/verify_run.log</code></td>
+<td>Verification command log</td>
+</tr>
+<tr>
+<td><code>docs/live/api_verify.json</code></td>
+<td>API probe results</td>
+</tr>
+<tr>
+<td><code>FULL_STACK_VERIFICATION.md</code></td>
+<td>GREEN report</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Earlier dashboard capture" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/dashboard.png" /></p>
+<p><img alt="API docs capture" src="file:///Users/surajkumar/Desktop/Pure_Trade/docs/live/api-docs.png" /></p>
+<h2 id="e-environment-ports">E. Environment &amp; ports</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Port</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>5173</td>
+<td>Vite</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>8000</td>
+<td>FastAPI</td>
+</tr>
+<tr>
+<td>Postgres</td>
+<td>5432</td>
+<td></td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>6379</td>
+<td></td>
+</tr>
+<tr>
+<td>ClickHouse HTTP</td>
+<td>8123</td>
+<td></td>
+</tr>
+<tr>
+<td>ClickHouse TCP</td>
+<td>9000</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Key env vars (see <code>.env.example</code> + <code>app/config.py</code>):</p>
+<p><code>POSTGRES_*</code>, <code>CLICKHOUSE_*</code>, <code>REDIS_*</code>, <code>ANTHROPIC_API_KEY</code>, <code>CORS_ORIGINS</code>, <code>WS</code> poll interval via settings.</p>
+<p>Native ClickHouse config path used in verification:</p>
+<p><code>Pure_Trade/.local/clickhouse/config.xml</code></p>
+<h2 id="f-seeded-universe-dev">F. Seeded universe (dev)</h2>
+<p>Typical seed symbols (NSE):</p>
+<p><code>RELIANCE</code>, <code>TCS</code>, <code>INFY</code>, <code>HDFCBANK</code>, <code>ICICIBANK</code>, <code>SBIN</code>, <code>BHARTIARTL</code>, <code>ITC</code>, <code>LT</code>, <code>AXISBANK</code></p>
+<p>Script: <code>scripts/seed_dev_data.py</code></p>
+<p>GREEN run example counts: <strong>10 symbols</strong>, <strong>1200 ticks</strong>, OHLCV bars on the order of <strong>~62</strong> (environment-specific).</p>
+<h2 id="g-references">G. References</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README</td>
+<td><code>README.md</code></td>
+</tr>
+<tr>
+<td>Project audit</td>
+<td><code>PROJECT_AUDIT.md</code></td>
+</tr>
+<tr>
+<td>Full-stack verification</td>
+<td><code>FULL_STACK_VERIFICATION.md</code></td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td><code>docs/architecture.md</code></td>
+</tr>
+<tr>
+<td>API reference</td>
+<td><code>docs/api/README.md</code></td>
+</tr>
+<tr>
+<td>Schema reference</td>
+<td><code>docs/schema/README.md</code></td>
+</tr>
+<tr>
+<td>Phase 1 technical report</td>
+<td><code>docs/phases/phase-1-technical-report.md</code></td>
+</tr>
+<tr>
+<td>Phase 1 architecture diagram</td>
+<td><code>docs/phases/phase-1-architecture-diagram.md</code></td>
+</tr>
+<tr>
+<td>Phase 1 test report</td>
+<td><code>docs/phases/phase-1-test-report.md</code></td>
+</tr>
+<tr>
+<td>Live status notes</td>
+<td><code>docs/live/STATUS.md</code></td>
+</tr>
+<tr>
+<td>Compose</td>
+<td><code>infra/docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>CI</td>
+<td><code>.github/workflows/ci.yml</code></td>
+</tr>
+<tr>
+<td>Remote repository</td>
+<td><code>https://github.com/SURAJD2002/Pure_Trade</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="document-end-matter">Document end matter</h2>
+<p><strong>Pure Trade Master Project Book v1.0</strong><br />
+Compiled 2026-08-05 for internal engineering and product use.</p>
+<p>This handbook should be updated whenever a phase completes, a public API breaks compatibility, or product identity rules change.</p>
+<p><strong>Next expected update triggers</strong></p>
+<ol>
+<li>Phase 2 approval + market data plane design freeze  </li>
+<li>Auth / portfolio API introduction  </li>
+<li>MCP/RAG architecture adoption  </li>
+</ol>
+<p>— End of Pure Trade Master Project Book v1.0 —</p>
+</body>
+</html>

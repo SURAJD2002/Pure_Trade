@@ -16,8 +16,8 @@ Interactive docs: `http://localhost:8000/docs`
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/v1/symbols` | List symbols (optional `?exchange=NSE`) |
-| GET | `/api/v1/symbols/{symbol}` | Symbol detail |
+| GET | `/api/v1/symbols` | List symbols (`?exchange=NSE`, `?instrument_type=EQUITY\|INDEX`) |
+| GET | `/api/v1/symbols/{symbol}` | Symbol detail (includes `instrument_type`, `tv_symbol`) |
 
 ## Market Data
 
@@ -27,6 +27,8 @@ Interactive docs: `http://localhost:8000/docs`
 | GET | `/api/v1/quotes` | Latest quotes for multiple symbols (`?symbols=RELIANCE,TCS`) |
 | GET | `/api/v1/ohlcv/{symbol}` | OHLCV bars (`?interval=1m&limit=100`) |
 | GET | `/api/v1/analytics/{symbol}/vwap` | Session VWAP (`?window=session`) |
+| GET | `/api/v1/market/overview` | Global market bar (indices, A/D, sentiment, DEMO/LIVE) |
+| GET | `/api/v1/market/breadth` | Advances/declines, sector breadth, gainers/losers |
 
 ## WebSocket
 
@@ -79,6 +81,25 @@ Response:
 ```
 
 When `ANTHROPIC_API_KEY` is unset, the agent runs in **local mode** using deterministic tool execution (no external LLM call).
+
+## TradingView Companion Test Mode (local only)
+
+Enabled when `COMPANION_TEST_MODE=true` (default). No broker integration. No order execution.
+Uses Pure Trade OHLCV/quotes (often synthetic seed locally) plus an official TradingView widget in the dashboard.
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/v1/companion/status` | Whether companion mode is enabled + agent roles |
+| POST | `/api/v1/companion/analyze` | Pure Trade Core only (technicals; stocks & indices) |
+| POST | `/api/v1/companion/intelligence` | Dual-agent: Core + Gemini research + agreement + trade mgmt + breadth |
+| GET | `/api/v1/companion/predictions` | Prediction log |
+| POST | `/api/v1/companion/predictions` | Save a prediction for later outcome review |
+| PATCH | `/api/v1/companion/predictions/{id}` | Update outcome (`hit_target`, `hit_stop`, …) |
+
+Index universe (first-class): `NIFTY`, `BANKNIFTY`, `FINNIFTY`, `MIDCPNIFTY`, `SENSEX`, `BANKEX`, `INDIAVIX`.  
+Gemini never overwrites Pure Trade technical calculations. No broker / order execution.
+
+Dashboard: **Intelligence Terminal** at `http://127.0.0.1:5173/`.
 
 ## Error Format
 

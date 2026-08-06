@@ -10,6 +10,7 @@ Applied from `schemas/postgres/migrations/` on first container init.
 | `002_exchanges_and_symbols.sql` | Exchange + symbol master |
 | `003_users_portfolios.sql` | Users, portfolios, positions (API pending Phase 3) |
 | `004_research_sessions.sql` | Research sessions and messages |
+| `005_companion_predictions.sql` | TradingView Companion Test Mode prediction log (local) |
 
 ### Core tables
 
@@ -18,6 +19,7 @@ Applied from `schemas/postgres/migrations/` on first container init.
 - `users` — identity (unused by API in Phase 1)
 - `portfolios` / `positions` — portfolio ledger (unused by API in Phase 1)
 - `research_sessions` / `research_messages` — AI research persistence
+- `companion_predictions` — Companion Test Mode prediction log + outcomes
 
 ## ClickHouse
 

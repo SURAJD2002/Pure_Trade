@@ -8,7 +8,7 @@ from app.config import settings
 from app.db.clickhouse import clickhouse_client
 from app.db.postgres import postgres_pool
 from app.db.redis import redis_client
-from app.routers import health, market, research, symbols, websocket
+from app.routers import companion, health, market, market_intel, research, symbols, websocket
 
 
 @asynccontextmanager
@@ -41,7 +41,9 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(symbols.router)
     app.include_router(market.router)
+    app.include_router(market_intel.router)
     app.include_router(research.router)
+    app.include_router(companion.router)
     app.include_router(websocket.router)
 
     return app

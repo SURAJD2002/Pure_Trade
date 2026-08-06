@@ -19,6 +19,7 @@ def health() -> HealthResponse:
             "clickhouse": "up" if clickhouse_client.ping() else "down",
             "redis": "up" if redis_client.ping() else "down",
             "anthropic": "configured" if settings.anthropic_enabled else "local-mode",
+            "gemini": "configured" if settings.gemini_enabled else "demo-mode",
         },
     )
 
